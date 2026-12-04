@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HSKK 听后重复 · HSK 3 · 40 đề × 8 câu</title>
+<style>
+/* Layout: 3 cột — danh sách đề | đề đang làm | bảng câu & thời gian. Tông hồng đỏ pastel, một giao diện sáng cố định */
+:root{
+  color-scheme:light;
+  --bg:#fff6f1; --surface:#ffffff; --ink:#3d2620; --muted:#8a6a60; --line:#f7d6c8;
+  --rose:#e8765d; --rose-dk:#c4553c; --rose-soft:#ffe7dc; --rose-mid:#f8c1aa;
+  --done:#e0620e; --tag:#f5a742; --green:#3d8b62;
+  --f-ui:"Segoe UI","Be Vietnam Pro",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-han:"Noto Serif SC","Songti SC","STSong","SimSun","Noto Sans SC","Microsoft YaHei",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.main>*,.side>*{min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.5;
+  padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:16px 40px}
+button{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--rose-dk);outline-offset:2px}
+.top{max-width:1240px;margin:0 auto 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--rose);color:#fff;display:grid;place-items:center;font-family:var(--f-han);font-size:1.3rem;font-weight:700}
+.top h1{margin:0;font-size:1.2rem;line-height:1.2}
+.logo-img{width:72px;height:auto;border-radius:12px;background:#faf6f0;border:1px solid var(--line);flex:0 0 auto}
+.stu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--rose-soft);border:1px solid var(--rose-mid);border-radius:12px;padding:10px 12px}
+.stu label{font-weight:700;color:var(--rose-dk)}
+.stu label b{color:#d0233a}
+.stu input{flex:1 1 220px;min-width:0;font:inherit;font-size:1rem;padding:8px 12px;border:1.5px solid var(--rose-mid);border-radius:9px;background:#fff;color:var(--ink)}
+.stu input:focus{outline:2px solid var(--rose-dk);outline-offset:1px}
+.stu.err input{border-color:#d0233a;background:#fff3f3}
+.stu .msg{flex-basis:100%;font-size:.85rem;color:#d0233a;font-weight:600}
+.who{font-size:.85rem;color:var(--ink);margin-top:4px;font-weight:600;word-break:break-word}
+.top h1 small{display:block;font-size:.82rem;font-weight:500;color:var(--muted)}
+.app{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr) 250px;gap:16px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.ph{padding:12px 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--rose-dk);background:var(--rose-soft);border-radius:14px 14px 0 0}
+
+/* Cột trái */
+.tests{list-style:none;margin:0;padding:8px;display:grid;gap:4px}
+.tests button{width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:9px 10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tests button:hover{background:var(--rose-soft)}
+.tests button[aria-current="true"]{background:var(--rose);color:#fff}
+.tests .nm{font-weight:600}
+.tests .st{font-size:.75rem;padding:1px 8px;border-radius:99px;background:var(--bg);color:var(--muted);white-space:nowrap}
+.tests .st.ok{background:var(--done);color:#fff}
+.tests button[aria-current="true"] .st{background:rgba(255,255,255,.25);color:#fff}
+
+/* Cột giữa */
+.main{padding:18px;display:grid;gap:16px}
+.mh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.mh h2{margin:0;font-size:1.35rem}
+.mh h2 span{font-family:var(--f-han);font-weight:500;color:var(--rose-dk);margin-left:6px}
+.guide{margin:4px 0 0;color:var(--muted);font-size:.9rem;max-width:60ch}
+.settings{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--bg);border:1px dashed var(--rose-mid);border-radius:12px;padding:10px 12px;font-size:.88rem}
+.lab{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:6px}
+.seg{display:inline-flex;border:1px solid var(--rose-mid);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:5px 11px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--rose);color:#fff}
+input[type=range]{accent-color:var(--rose);width:110px;vertical-align:middle}
+input[type=checkbox]{accent-color:var(--rose);width:16px;height:16px;vertical-align:-3px}
+.val{font-variant-numeric:tabular-nums;font-weight:700;margin-left:4px}
+
+.stage{border-radius:16px;background:linear-gradient(160deg,#fff 0%,var(--rose-soft) 100%);border:1px solid var(--line);padding:22px 18px;display:grid;justify-items:center;gap:12px;text-align:center;min-height:300px;align-content:center}
+.qno{font-weight:700;color:var(--rose-dk);letter-spacing:.04em}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bgc{stroke:var(--rose-mid);opacity:.45}
+.ring .fg{stroke:var(--rose);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.ring .in{position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ring .in small{display:block;font-size:.72rem;font-weight:600;color:var(--muted);margin-top:-6px}
+.phase{font-weight:700;font-size:1.05rem;min-height:1.6em}
+.phase.listen{color:var(--rose-dk)} .phase.speak{color:var(--done)}
+.han{font-family:var(--f-han);font-size:1.6rem;line-height:1.4;min-height:1.4em}
+.py{color:var(--green);font-size:.95rem}
+.han.hide{filter:blur(8px);user-select:none}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{border:1px solid var(--rose);background:var(--rose);color:#fff;font-weight:700;padding:10px 20px;border-radius:10px;cursor:pointer}
+.btn:hover{background:var(--rose-dk);border-color:var(--rose-dk)}
+.btn.ghost{background:var(--surface);color:var(--rose-dk)}
+.btn.ghost:hover{background:var(--rose-soft)}
+.btn[hidden]{display:none}
+.note{font-size:.85rem;background:#fff7e8;border:1px solid #f3d6a2;color:#7a5418;border-radius:10px;padding:8px 12px}
+
+.res h3{margin:0 0 10px;font-size:1.05rem}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+th{background:var(--rose-soft);font-weight:700}
+tbody tr:nth-child(odd){background:#fffafb}
+td.num{font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;color:#fff;background:var(--tag);border-radius:6px;padding:1px 7px;margin:5px 4px 0 0}
+.link{border:0;background:none;color:#3d5a9a;cursor:pointer;padding:0;font-size:.95rem}
+.link:hover{text-decoration:underline}
+.empty{color:var(--muted);font-size:.9rem;padding:14px;text-align:center}
+
+/* Cột phải */
+.side{padding:14px;display:grid;gap:14px}
+.clock{text-align:center;background:var(--rose-soft);border-radius:12px;padding:10px}
+.clock .t{font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--rose-dk)}
+.clock .l{font-size:.75rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grid button{aspect-ratio:1;max-width:100%;border-radius:9px;border:1.5px solid var(--rose-mid);background:#fff;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
+.grid button.done{background:var(--done);border-color:var(--done);color:#fff}
+.grid button.cur{box-shadow:0 0 0 3px var(--rose)}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cnt{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.cnt b{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums}
+.cnt span{font-size:.78rem;color:var(--muted)}
+.cnt.d b{color:var(--done)}
+.legend{display:flex;gap:12px;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1.5px solid var(--rose-mid);background:#fff}
+.legend i.o{background:var(--done);border-color:var(--done)}
+.hint{font-size:.78rem;color:var(--muted);margin:0}
+.std{display:inline-block;font-size:.72rem;font-weight:700;color:#fff;background:var(--tag);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.vname{display:block;font-size:.75rem;color:var(--muted);margin-top:3px}
+.gp{font-size:.82rem;color:var(--rose-dk);margin-top:2px}
+
+/* Hộp chi tiết */
+.modal{position:fixed;inset:0;background:rgba(59,36,40,.45);display:grid;place-items:center;padding:16px;z-index:20}
+.box{background:var(--surface);border-radius:16px;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:18px}
+.box h3{margin:0 0 4px}
+.box .sub{color:var(--muted);font-size:.88rem;margin-bottom:12px}
+.box ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.box li{display:grid;grid-template-columns:2em 1fr auto;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px}
+.box li .n{font-weight:800;color:var(--muted);text-align:right}
+.box li .h{font-family:var(--f-han);font-size:1.15rem}
+.box li .p{color:var(--green);font-size:.88rem}
+.box li .v{color:var(--muted);font-size:.85rem}
+.box li .s{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;align-self:start;white-space:nowrap}
+.s.y{background:var(--done);color:#fff} .s.n{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.box .x{float:right}
+.sc{display:inline-block;font-weight:800;font-variant-numeric:tabular-nums;padding:1px 9px;border-radius:99px;font-size:.8rem;white-space:nowrap}
+.sc.g{background:#e3f3ea;color:var(--green);border:1px solid var(--green)}
+.sc.m{background:#fff4d6;color:#8a5a00;border:1px solid #d9a52b}
+.sc.b{background:var(--rose-soft);color:var(--rose-dk);border:1px solid var(--rose)}
+.cmp .ok{color:var(--green)} .cmp .no{color:#d0233a;text-decoration:underline wavy;text-underline-offset:4px} .cmp .nu{color:var(--muted)}
+.said{font-size:.85rem;color:var(--ink);margin-top:2px}
+.said b{color:var(--muted);font-weight:600}
+.box audio{width:100%;max-width:300px;height:34px;margin-top:6px}
+.dl{font-size:.8rem;color:#3d5a9a;margin-left:6px}
+.box .side-r{display:grid;gap:6px;justify-items:end;align-content:start}
+.rec{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#d0233a;font-size:.9rem}
+.rec::before{content:"";width:10px;height:10px;border-radius:50%;background:#d0233a;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.last{font-size:.92rem;min-height:1.4em;color:var(--muted)}
+.mic{font-size:.85rem;color:var(--muted)}
+.mic b.on{color:var(--green)} .mic b.off{color:#d0233a}
+td small{display:block;color:var(--muted);font-size:.8rem}
+.box li{grid-template-columns:2em minmax(0,1fr) auto}
+@media (max-width:520px){.box li{grid-template-columns:1.6em minmax(0,1fr)}.box .side-r{grid-column:2;justify-items:start}}
+
+@media (max-width:980px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .left .tests{display:flex;overflow-x:auto;gap:6px}
+  .left .tests li{flex:0 0 auto}
+  .left .tests button{flex-direction:column;align-items:flex-start;gap:2px}
+  .side{grid-template-columns:1fr 1fr;align-items:start}
+  .side .grid{grid-column:1/-1}
+}
+@media (max-width:520px){
+  .side{grid-template-columns:1fr}
+  .ring{width:112px;height:112px}
+  .main{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<header class="top">
+  <img class="logo-img" src="data:image/webp;base64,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" alt="KH Chinese" width="72" height="69">
+  <h1>KH Chinese · Luyện HSKK · Nghe và nhắc lại (HSK 3)<small>听后重复 · 40 đề × 8 câu · giọng Phổ thông chuẩn zh-CN (普通话)</small></h1>
+</header>
+
+<div class="app">
+  <aside class="panel left" aria-label="Danh sách đề">
+    <div class="ph">Danh sách đề</div>
+    <ul class="tests" id="tests"></ul>
+  </aside>
+
+  <main class="panel main">
+    <div class="mh">
+      <div>
+        <h2 id="title">Đề 1<span>听后重复</span></h2>
+        <p class="guide">Nghe câu → có tiếng <b>bíp</b> → em nhắc lại câu vừa nghe trong <b id="gTxt">10</b> giây. Máy ghi âm và chấm xem em nhắc lại đúng bao nhiêu chữ, hết giờ tự chuyển sang câu tiếp theo.</p>
+      </div>
+    </div>
+
+    <div class="stu" id="stuBox"><label for="stuName">👤 Họ và tên học sinh <b>*</b></label><input id="stuName" maxlength="60" autocomplete="name" placeholder="Em nhập họ tên trước khi làm bài"><span class="msg" id="stuMsg" hidden>Em cần điền họ và tên trước khi bắt đầu làm bài.</span></div>
+
+    <div class="settings">
+      <span><span class="lab">Giọng</span><span class="seg"><button id="gF" aria-pressed="true">Nữ chuẩn</button><button id="gM" aria-pressed="false">Nam chuẩn</button><button id="gA" aria-pressed="false">Xen kẽ</button></span> <span class="std">Phổ thông chuẩn zh-CN</span><span class="vname" id="vname"></span></span>
+      <span><span class="lab">Tốc độ</span><input type="range" id="rate" min="0.6" max="1.2" step="0.05" value="0.8"><span class="val" id="rateV">0.80×</span></span>
+      <span><span class="lab">Nhắc lại</span><input type="range" id="gap" min="5" max="20" step="1" value="10"><span class="val" id="gapV">10 giây</span></span>
+      <label><input type="checkbox" id="showHan"> Hiện chữ khi làm</label>
+      <label><input type="checkbox" id="useMic" checked> 🎤 Chấm điểm & ghi âm</label>
+    </div>
+
+    <section class="stage" aria-live="polite">
+      <div class="qno" id="qno">8 câu · khoảng 2 phút</div>
+      <div class="ring"><svg viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="52"/><circle class="fg" id="arc" cx="60" cy="60" r="52"/></svg><div class="in"><div><span id="big">10</span><small id="bigL">giây / câu</small></div></div></div>
+      <div class="phase" id="phase">Bấm “Bắt đầu làm bài” khi em đã sẵn sàng</div>
+      <div class="han hide" id="han"></div>
+      <div class="py" id="py" hidden></div>
+      <div class="last" id="last"></div>
+      <div class="ctrl">
+        <button class="btn" id="start">▶ Bắt đầu làm bài</button>
+        <button class="btn ghost" id="stop" hidden>■ Dừng và nộp bài</button>
+      </div>
+    </section>
+    <div class="note" id="note" hidden></div>
+    <div class="note" id="micNote" hidden></div>
+
+    <section class="res">
+      <h3>Kết quả làm bài của bạn:</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Học sinh · Ngày làm</th><th>Kết quả</th><th>Thời gian làm bài</th><th></th></tr></thead>
+        <tbody id="hist"></tbody>
+      </table></div>
+    </section>
+  </main>
+
+  <aside class="panel" aria-label="Tiến độ">
+    <div class="ph">Tiến độ bài làm</div>
+    <div class="side">
+      <div class="clock"><div class="l">Thời gian</div><div class="t" id="clock">00:00</div><div class="who" id="who"></div></div>
+      <div class="counts">
+        <div class="cnt d"><b id="nDone">0</b><span>Đã làm</span></div>
+        <div class="cnt"><b id="nTodo">8</b><span>Chưa làm</span></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="legend"><span><i class="o"></i>Đã làm</span><span><i></i>Chưa làm</span></div>
+      <div class="mic" id="micSt"></div>
+      <p class="hint">Khi không làm bài, bấm vào số câu để nghe lại câu đó.</p>
+    </div>
+  </aside>
+</div>
+
+<div class="modal" id="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mT">
+  <button class="btn ghost x" id="mClose">Đóng</button>
+  <h3 id="mT">Chi tiết</h3><div class="sub" id="mSub"></div><ol id="mList"></ol>
+</div></div>
+
+<script>
+const T=[[["我们班有三十个学生。","Wǒmen bān yǒu sānshí ge xuésheng.","Lớp chúng tôi có ba mươi học sinh.","Câu chữ 有 + số lượng"],["他把书放在桌子上了。","Tā bǎ shū fàng zài zhuōzi shang le.","Anh ấy đặt sách lên bàn rồi.","Câu chữ 把 + 在 + nơi chốn"],["今天的作业不太难。","Jīntiān de zuòyè bú tài nán.","Bài tập hôm nay không khó lắm.","不太 + tính từ"],["我学了一个小时汉语。","Wǒ xuéle yí ge xiǎoshí Hànyǔ.","Tôi đã học tiếng Trung một tiếng đồng hồ.","Bổ ngữ thời lượng"],["因为下雨了，所以他没来上课。","Yīnwèi xià yǔ le, suǒyǐ tā méi lái shàngkè.","Vì trời mưa nên anh ấy không đến lớp.","因为……所以……"],["老师说的话我都听得懂。","Lǎoshī shuō de huà wǒ dōu tīng de dǒng.","Lời thầy cô nói tôi đều nghe hiểu được.","Bổ ngữ khả năng 听得懂"],["他是骑自行车来学校的。","Tā shì qí zìxíngchē lái xuéxiào de.","Anh ấy đi xe đạp đến trường.","Cấu trúc 是……的 (phương tiện)"],["我觉得汉语越来越有意思了。","Wǒ juéde Hànyǔ yuèláiyuè yǒu yìsi le.","Tôi thấy tiếng Trung ngày càng thú vị.","越来越"]],[["我家有四口人。","Wǒ jiā yǒu sì kǒu rén.","Nhà tôi có bốn người.","Lượng từ 口"],["妈妈正在做饭呢。","Māma zhèngzài zuò fàn ne.","Mẹ đang nấu cơm.","正在……呢 (đang tiến hành)"],["哥哥比我高一点儿。","Gēge bǐ wǒ gāo yìdiǎnr.","Anh trai cao hơn tôi một chút.","Câu so sánh 比 + 一点儿"],["奶奶常常去公园走走。","Nǎinai chángcháng qù gōngyuán zǒuzou.","Bà thường ra công viên đi dạo.","Lặp lại động từ 走走"],["爸爸回到家已经十点了。","Bàba huídào jiā yǐjīng shí diǎn le.","Bố về đến nhà thì đã mười giờ rồi.","Bổ ngữ kết quả 到 + 已经……了"],["我妹妹一边吃饭一边看电视。","Wǒ mèimei yìbiān chī fàn yìbiān kàn diànshì.","Em gái tôi vừa ăn cơm vừa xem tivi.","一边……一边……"],["弟弟把我的蛋糕吃完了。","Dìdi bǎ wǒ de dàngāo chīwán le.","Em trai ăn hết bánh kem của tôi rồi.","Câu chữ 把 + bổ ngữ kết quả 完"],["我们一家人一起去过北京。","Wǒmen yì jiā rén yìqǐ qùguo Běijīng.","Cả nhà chúng tôi từng cùng nhau đi Bắc Kinh.","Trợ từ động thái 过"]],[["这件衣服怎么卖？","Zhè jiàn yīfu zěnme mài?","Chiếc áo này bán thế nào?","怎么卖 (hỏi giá)"],["这双鞋小了一点儿。","Zhè shuāng xié xiǎole yìdiǎnr.","Đôi giày này hơi nhỏ một chút.","Tính từ + 了 + 一点儿"],["我想试试那条裙子。","Wǒ xiǎng shìshi nà tiáo qúnzi.","Tôi muốn thử chiếc váy kia.","Lặp lại động từ 试试"],["苹果三块钱一斤。","Píngguǒ sān kuài qián yì jīn.","Táo ba tệ một cân.","Cách nói giá cả"],["这家商店的东西又便宜又好。","Zhè jiā shāngdiàn de dōngxi yòu piányi yòu hǎo.","Đồ ở cửa hàng này vừa rẻ vừa tốt.","又……又……"],["这个包没有那个包贵。","Zhège bāo méiyǒu nàge bāo guì.","Cái túi này không đắt bằng cái túi kia.","So sánh 没有"],["我的钱包被人拿走了。","Wǒ de qiánbāo bèi rén názǒu le.","Ví của tôi bị người ta lấy mất rồi.","Câu chữ 被 + bổ ngữ kết quả 走"],["如果太贵，我就不买了。","Rúguǒ tài guì, wǒ jiù bù mǎi le.","Nếu đắt quá thì tôi không mua nữa.","如果……就……"]],[["我想喝一杯咖啡。","Wǒ xiǎng hē yì bēi kāfēi.","Tôi muốn uống một cốc cà phê.","Động từ năng nguyện 想"],["你想喝点儿什么？","Nǐ xiǎng hē diǎnr shénme?","Bạn muốn uống chút gì?","V + 点儿 + 什么"],["请给我一双筷子。","Qǐng gěi wǒ yì shuāng kuàizi.","Làm ơn cho tôi một đôi đũa.","给 + hai tân ngữ"],["服务员，再来一碗米饭。","Fúwùyuán, zài lái yì wǎn mǐfàn.","Phục vụ ơi, cho thêm một bát cơm.","再来 + số lượng (gọi thêm)"],["饭做好了，大家快来吃吧。","Fàn zuòhǎo le, dàjiā kuài lái chī ba.","Cơm nấu xong rồi, mọi người mau đến ăn đi.","Bổ ngữ kết quả 好"],["这家饭馆的菜比那家好吃。","Zhè jiā fànguǎn de cài bǐ nà jiā hǎochī.","Món ăn quán này ngon hơn quán kia.","Câu so sánh 比"],["他一吃完饭就去睡觉了。","Tā yì chīwán fàn jiù qù shuìjiào le.","Anh ấy vừa ăn xong là đi ngủ ngay.","一……就……"],["虽然很饿，但是我不想吃。","Suīrán hěn è, dànshì wǒ bù xiǎng chī.","Tuy rất đói nhưng tôi không muốn ăn.","虽然……但是……"]],[["今天天气很好。","Jīntiān tiānqì hěn hǎo.","Hôm nay thời tiết rất đẹp.","Câu vị ngữ tính từ"],["外面下着大雨呢。","Wàimiàn xiàzhe dà yǔ ne.","Bên ngoài đang mưa to.","Trợ từ động thái 着 + 呢"],["明天可能会下雪。","Míngtiān kěnéng huì xià xuě.","Ngày mai có thể sẽ có tuyết.","可能 + 会 (dự đoán)"],["今天比昨天冷多了。","Jīntiān bǐ zuótiān lěng duō le.","Hôm nay lạnh hơn hôm qua nhiều.","So sánh 比……多了"],["雨越下越大，我们回家吧。","Yǔ yuè xià yuè dà, wǒmen huí jiā ba.","Mưa càng lúc càng to, chúng ta về nhà thôi.","越……越……"],["太阳一出来，天就热了。","Tàiyang yì chūlái, tiān jiù rè le.","Mặt trời vừa lên là trời nóng ngay.","一……就……"],["这里的冬天没有北方冷。","Zhèlǐ de dōngtiān méiyǒu běifāng lěng.","Mùa đông ở đây không lạnh bằng miền Bắc.","So sánh 没有"],["出门的时候别忘了带伞。","Chū mén de shíhou bié wàngle dài sǎn.","Khi ra ngoài đừng quên mang ô.","……的时候 + 别 (cầu khiến)"]],[["我今天有点儿不舒服。","Wǒ jīntiān yǒudiǎnr bù shūfu.","Hôm nay tôi hơi khó chịu trong người.","有点儿 + tính từ"],["你感冒好了吗？","Nǐ gǎnmào hǎo le ma?","Cảm của bạn khỏi chưa?","了 (thay đổi trạng thái)"],["医生让我多喝水。","Yīshēng ràng wǒ duō hē shuǐ.","Bác sĩ bảo tôi uống nhiều nước.","Câu kiêm ngữ 让"],["我每天跑步半个小时。","Wǒ měitiān pǎobù bàn ge xiǎoshí.","Mỗi ngày tôi chạy bộ nửa tiếng.","Bổ ngữ thời lượng"],["他发烧了，今天不能去上班。","Tā fāshāo le, jīntiān bù néng qù shàngbān.","Anh ấy bị sốt, hôm nay không thể đi làm.","不能 + động từ"],["吃了药以后，我好多了。","Chīle yào yǐhòu, wǒ hǎo duō le.","Sau khi uống thuốc, tôi đỡ hơn nhiều rồi.","V了……以后; tính từ + 多了"],["他天天运动，所以很少生病。","Tā tiāntiān yùndòng, suǒyǐ hěn shǎo shēngbìng.","Anh ấy ngày nào cũng tập thể dục nên ít bị ốm.","Lặp danh từ 天天 + 所以"],["晚上别玩手机了，早点儿睡吧。","Wǎnshang bié wán shǒujī le, zǎo diǎnr shuì ba.","Buổi tối đừng chơi điện thoại nữa, ngủ sớm một chút đi.","别……了 (khuyên ngăn)"]],[["我喜欢听音乐。","Wǒ xǐhuan tīng yīnyuè.","Tôi thích nghe nhạc.","喜欢 + động từ"],["她唱歌唱得很好听。","Tā chàng gē chàng de hěn hǎotīng.","Cô ấy hát rất hay.","Bổ ngữ trạng thái (lặp động từ + 得)"],["我会打一点儿篮球。","Wǒ huì dǎ yìdiǎnr lánqiú.","Tôi biết chơi bóng rổ một chút.","Động từ năng nguyện 会 + 一点儿"],["周末我常常去游泳。","Zhōumò wǒ chángcháng qù yóuyǒng.","Cuối tuần tôi thường đi bơi.","Trạng ngữ thời gian + 常常"],["这个电影我看过两遍了。","Zhège diànyǐng wǒ kànguo liǎng biàn le.","Bộ phim này tôi xem hai lần rồi.","Bổ ngữ động lượng 遍"],["他对画画儿特别有兴趣。","Tā duì huà huàr tèbié yǒu xìngqù.","Anh ấy đặc biệt hứng thú với vẽ tranh.","对……有兴趣"],["我从小就喜欢踢足球。","Wǒ cóng xiǎo jiù xǐhuan tī zúqiú.","Tôi thích đá bóng từ nhỏ.","从小就……"],["我们一起去打球，好不好？","Wǒmen yìqǐ qù dǎ qiú, hǎo bu hǎo?","Chúng ta cùng đi chơi bóng nhé, được không?","Câu hỏi ……好不好"]],[["我想去上海旅游。","Wǒ xiǎng qù Shànghǎi lǚyóu.","Tôi muốn đi du lịch Thượng Hải.","Liên động: 去 + nơi chốn + làm gì"],["你去过长城吗？","Nǐ qùguo Chángchéng ma?","Bạn đã từng đến Vạn Lý Trường Thành chưa?","Trợ từ động thái 过"],["我们坐飞机去吧。","Wǒmen zuò fēijī qù ba.","Chúng ta đi máy bay nhé.","坐 + phương tiện + 去"],["这个地方真漂亮啊！","Zhège dìfang zhēn piàoliang a!","Nơi này đẹp quá!","Câu cảm thán 真……啊"],["我们是去年夏天去的西安。","Wǒmen shì qùnián xiàtiān qù de Xī'ān.","Chúng tôi đi Tây An vào mùa hè năm ngoái.","是……的 (nhấn mạnh thời gian)"],["他把护照忘在宾馆里了。","Tā bǎ hùzhào wàng zài bīnguǎn li le.","Anh ấy để quên hộ chiếu ở khách sạn.","Câu chữ 把 + 在"],["山太高了，我爬不上去。","Shān tài gāo le, wǒ pá bu shàngqù.","Núi cao quá, tôi leo không lên được.","Bổ ngữ khả năng (xu hướng kép)"],["如果有时间，我想多住几天。","Rúguǒ yǒu shíjiān, wǒ xiǎng duō zhù jǐ tiān.","Nếu có thời gian, tôi muốn ở thêm vài ngày.","如果…… ; 多 + V + thời lượng"]],[["我每天坐地铁上班。","Wǒ měitiān zuò dìtiě shàngbān.","Hằng ngày tôi đi làm bằng tàu điện ngầm.","Câu liên động"],["请问，火车站怎么走？","Qǐngwèn, huǒchēzhàn zěnme zǒu?","Xin hỏi, ga tàu hỏa đi thế nào?","怎么 (hỏi cách thức)"],["前面路口往左走。","Qiánmiàn lùkǒu wǎng zuǒ zǒu.","Đến ngã tư phía trước thì đi về bên trái.","往 + phương hướng"],["车来了，我们快上去吧。","Chē lái le, wǒmen kuài shàngqù ba.","Xe đến rồi, chúng ta mau lên đi.","Bổ ngữ xu hướng 上去"],["路上车很多，我迟到了十分钟。","Lù shang chē hěn duō, wǒ chídàole shí fēnzhōng.","Trên đường đông xe, tôi đến muộn mười phút.","Bổ ngữ thời lượng sau V了"],["从这儿到机场要多长时间？","Cóng zhèr dào jīchǎng yào duō cháng shíjiān?","Từ đây đến sân bay mất bao lâu?","从……到…… + 多长时间"],["我的自行车被弟弟骑走了。","Wǒ de zìxíngchē bèi dìdi qízǒu le.","Xe đạp của tôi bị em trai đạp đi mất rồi.","Câu chữ 被 + bổ ngữ kết quả"],["开车的时候不要打电话。","Kāi chē de shíhou búyào dǎ diànhuà.","Khi lái xe đừng gọi điện thoại.","……的时候 + 不要"]],[["他是我最好的朋友。","Tā shì wǒ zuì hǎo de péngyou.","Cậu ấy là bạn thân nhất của tôi.","最 + tính từ + 的"],["我们认识五年了。","Wǒmen rènshi wǔ nián le.","Chúng tôi quen nhau năm năm rồi.","Thời lượng + 了 (kéo dài đến nay)"],["明天是小王的生日。","Míngtiān shì Xiǎo Wáng de shēngrì.","Ngày mai là sinh nhật Tiểu Vương.","Câu chữ 是"],["我给他打了两次电话。","Wǒ gěi tā dǎle liǎng cì diànhuà.","Tôi đã gọi cho anh ấy hai lần.","Bổ ngữ động lượng 次"],["我们打算送她一本书。","Wǒmen dǎsuan sòng tā yì běn shū.","Chúng tôi định tặng cô ấy một cuốn sách.","打算 + động từ hai tân ngữ"],["她笑着对我说：“欢迎你！”","Tā xiàozhe duì wǒ shuō: “Huānyíng nǐ!”","Cô ấy cười nói với tôi: “Chào mừng bạn!”","V着 + V (cách thức)"],["他虽然很忙，但是常来看我。","Tā suīrán hěn máng, dànshì cháng lái kàn wǒ.","Anh ấy tuy bận nhưng vẫn thường đến thăm tôi.","虽然……但是……"],["我从朋友那儿借了一本书。","Wǒ cóng péngyou nàr jièle yì běn shū.","Tôi mượn một cuốn sách từ chỗ bạn.","从 + người + 那儿"]],[["我姐姐是医生。","Wǒ jiějie shì yīshēng.","Chị tôi là bác sĩ.","Câu chữ 是"],["他在一家公司工作。","Tā zài yì jiā gōngsī gōngzuò.","Anh ấy làm việc ở một công ty.","Giới từ 在 + nơi chốn"],["今天的会开完了吗？","Jīntiān de huì kāiwán le ma?","Cuộc họp hôm nay họp xong chưa?","Bổ ngữ kết quả 完"],["经理请你去一下。","Jīnglǐ qǐng nǐ qù yíxià.","Giám đốc mời bạn qua một chút.","Câu kiêm ngữ 请 + V一下"],["这个工作我一个人做不完。","Zhège gōngzuò wǒ yí ge rén zuò bu wán.","Công việc này một mình tôi làm không hết.","Bổ ngữ khả năng 做不完"],["上班的时候，他一直很认真。","Shàngbān de shíhou, tā yìzhí hěn rènzhēn.","Lúc làm việc, anh ấy luôn rất chăm chỉ.","一直 + tính từ"],["如果明天不忙，我就去看你。","Rúguǒ míngtiān bù máng, wǒ jiù qù kàn nǐ.","Nếu ngày mai không bận, tôi sẽ đi thăm bạn.","如果……就……"],["我是去年九月来这家公司的。","Wǒ shì qùnián jiǔ yuè lái zhè jiā gōngsī de.","Tôi đến công ty này vào tháng chín năm ngoái.","是……的 (nhấn mạnh thời gian)"]],[["图书馆在学校东边。","Túshūguǎn zài xuéxiào dōngbian.","Thư viện ở phía đông trường học.","在 + phương vị từ"],["黑板上写着几个字。","Hēibǎn shang xiězhe jǐ ge zì.","Trên bảng có viết mấy chữ.","Câu tồn hiện V着"],["请大家打开书。","Qǐng dàjiā dǎkāi shū.","Mời mọi người mở sách ra.","Bổ ngữ kết quả 开"],["下课以后我去找你。","Xiàkè yǐhòu wǒ qù zhǎo nǐ.","Tan học tôi đi tìm bạn.","……以后"],["老师把我们的名字都记住了。","Lǎoshī bǎ wǒmen de míngzi dōu jìzhù le.","Thầy đã nhớ hết tên của chúng tôi.","Câu chữ 把 + bổ ngữ kết quả 住"],["这个题太难了，我做不出来。","Zhège tí tài nán le, wǒ zuò bu chūlái.","Bài này khó quá, tôi làm không ra.","Bổ ngữ khả năng 不出来"],["同学们从教室里走出来了。","Tóngxuémen cóng jiàoshì li zǒu chūlái le.","Các bạn học sinh từ trong lớp đi ra.","Bổ ngữ xu hướng kép 出来"],["这次考试他考得比我好多了。","Zhè cì kǎoshì tā kǎo de bǐ wǒ hǎo duō le.","Kỳ thi lần này cậu ấy làm bài tốt hơn tôi nhiều.","So sánh 比 trong bổ ngữ trạng thái"]],[["我早饭吃了面包。","Wǒ zǎofàn chīle miànbāo.","Bữa sáng tôi ăn bánh mì.","Trợ từ động thái 了"],["冰箱里有很多水果。","Bīngxiāng li yǒu hěn duō shuǐguǒ.","Trong tủ lạnh có rất nhiều hoa quả.","Câu tồn hiện 有"],["你喝点儿茶吧。","Nǐ hē diǎnr chá ba.","Bạn uống chút trà đi.","V + (一)点儿 + 吧 (lời mời)"],["鸡蛋被我吃完了。","Jīdàn bèi wǒ chīwán le.","Trứng bị tôi ăn hết rồi.","Câu chữ 被"],["妈妈做的饺子特别好吃。","Māma zuò de jiǎozi tèbié hǎochī.","Sủi cảo mẹ làm đặc biệt ngon.","Định ngữ ……的"],["你把牛奶放进冰箱里吧。","Nǐ bǎ niúnǎi fàngjìn bīngxiāng li ba.","Bạn cất sữa vào tủ lạnh đi.","Câu chữ 把 + bổ ngữ xu hướng 进"],["这么多菜，我们吃得完吗？","Zhème duō cài, wǒmen chī de wán ma?","Nhiều món thế này, chúng ta ăn hết được không?","Bổ ngữ khả năng 吃得完"],["晚饭以后，我们出去走一走。","Wǎnfàn yǐhòu, wǒmen chūqù zǒu yi zǒu.","Sau bữa tối, chúng ta ra ngoài đi dạo một chút.","Lặp động từ V一V"]],[["这个手机是新的。","Zhège shǒujī shì xīn de.","Chiếc điện thoại này là đồ mới.","是 + tính từ + 的"],["可以便宜一点儿吗？","Kěyǐ piányi yìdiǎnr ma?","Có thể rẻ hơn một chút không?","Tính từ + 一点儿"],["我要两斤香蕉。","Wǒ yào liǎng jīn xiāngjiāo.","Tôi muốn hai cân chuối.","两 + lượng từ"],["超市几点开门？","Chāoshì jǐ diǎn kāimén?","Siêu thị mấy giờ mở cửa?","几点 (hỏi giờ)"],["这条裤子太长了，我想换一条。","Zhè tiáo kùzi tài cháng le, wǒ xiǎng huàn yì tiáo.","Chiếc quần này dài quá, tôi muốn đổi chiếc khác.","太……了"],["你买的东西都放在哪儿了？","Nǐ mǎi de dōngxi dōu fàng zài nǎr le?","Đồ bạn mua để ở đâu hết rồi?","Bổ ngữ kết quả 在"],["这儿的水果比超市新鲜。","Zhèr de shuǐguǒ bǐ chāoshì xīnxiān.","Hoa quả ở đây tươi hơn ở siêu thị.","Câu so sánh 比"],["我在网上买了一双运动鞋。","Wǒ zài wǎngshang mǎile yì shuāng yùndòngxié.","Tôi đã mua một đôi giày thể thao trên mạng.","V了 + số lượng + danh từ"]],[["春天到了，花都开了。","Chūntiān dào le, huā dōu kāi le.","Mùa xuân đến rồi, hoa đều nở cả.","了 (thay đổi)"],["今天晚上会很冷。","Jīntiān wǎnshang huì hěn lěng.","Tối nay sẽ rất lạnh.","会 (dự đoán)"],["外边刮风了吗？","Wàibian guā fēng le ma?","Bên ngoài có gió chưa?","了 + 吗"],["我最喜欢秋天。","Wǒ zuì xǐhuan qiūtiān.","Tôi thích mùa thu nhất.","最 + động từ"],["天气冷了，你多穿点儿衣服。","Tiānqì lěng le, nǐ duō chuān diǎnr yīfu.","Trời lạnh rồi, bạn mặc thêm áo vào.","多 + V + 点儿 (khuyên)"],["雪下得太大了，路都看不见了。","Xuě xià de tài dà le, lù dōu kàn bu jiàn le.","Tuyết rơi dày quá, không nhìn thấy đường nữa.","Bổ ngữ trạng thái + bổ ngữ khả năng"],["夏天又热又长，我不太喜欢。","Xiàtiān yòu rè yòu cháng, wǒ bú tài xǐhuan.","Mùa hè vừa nóng vừa dài, tôi không thích lắm.","又……又……"],["虽然出太阳了，但是还很冷。","Suīrán chū tàiyang le, dànshì hái hěn lěng.","Tuy đã có nắng nhưng vẫn còn rất lạnh.","虽然……但是……"]],[["我头疼了两天了。","Wǒ tóu téngle liǎng tiān le.","Tôi bị đau đầu hai ngày rồi.","Thời lượng: V了……了"],["你得去医院看看。","Nǐ děi qù yīyuàn kànkan.","Bạn phải đi bệnh viện khám xem.","得 (děi) + lặp động từ"],["这种药一天吃三次。","Zhè zhǒng yào yì tiān chī sān cì.","Loại thuốc này một ngày uống ba lần.","Bổ ngữ động lượng 次"],["他的眼睛不太好。","Tā de yǎnjing bú tài hǎo.","Mắt của anh ấy không tốt lắm.","不太 + tính từ"],["医生说休息两天就会好的。","Yīshēng shuō xiūxi liǎng tiān jiù huì hǎo de.","Bác sĩ nói nghỉ ngơi hai ngày là sẽ khỏi.","会……的 (khẳng định)"],["你感冒还没好，别去游泳了。","Nǐ gǎnmào hái méi hǎo, bié qù yóuyǒng le.","Bạn còn chưa khỏi cảm, đừng đi bơi nữa.","还没 + V; 别……了"],["多吃水果对身体很好。","Duō chī shuǐguǒ duì shēntǐ hěn hǎo.","Ăn nhiều hoa quả rất tốt cho sức khỏe.","对……好"],["他昨天被同学送到了医院。","Tā zuótiān bèi tóngxué sòngdàole yīyuàn.","Hôm qua cậu ấy được bạn học đưa đến bệnh viện.","Câu chữ 被 + bổ ngữ kết quả 到"]],[["我爸爸爱喝茶。","Wǒ bàba ài hē chá.","Bố tôi thích uống trà.","爱 + động từ"],["你周末一般做什么？","Nǐ zhōumò yìbān zuò shénme?","Cuối tuần bạn thường làm gì?","Câu hỏi với 什么"],["她跳舞跳了三年了。","Tā tiàowǔ tiàole sān nián le.","Cô ấy nhảy múa đã được ba năm rồi.","Lặp động từ + thời lượng"],["我们去看电影吧。","Wǒmen qù kàn diànyǐng ba.","Chúng ta đi xem phim đi.","Câu liên động + 吧"],["我不会游泳，你能教我吗？","Wǒ bú huì yóuyǒng, nǐ néng jiāo wǒ ma?","Tôi không biết bơi, bạn dạy tôi được không?","会 / 能 (năng nguyện)"],["这本书我已经看了一半了。","Zhè běn shū wǒ yǐjīng kànle yíbàn le.","Cuốn sách này tôi đã đọc được một nửa rồi.","Câu chủ đề + V了……了"],["他唱的歌越听越好听。","Tā chàng de gē yuè tīng yuè hǎotīng.","Bài hát anh ấy hát càng nghe càng hay.","越……越……"],["昨天的比赛，你看了没有？","Zuótiān de bǐsài, nǐ kànle méiyǒu?","Trận đấu hôm qua bạn xem chưa?","Câu chủ đề + V了没有"]],[["我们明天早上出发。","Wǒmen míngtiān zǎoshang chūfā.","Sáng mai chúng ta xuất phát.","Trạng ngữ thời gian"],["你的行李多不多？","Nǐ de xíngli duō bu duō?","Hành lý của bạn có nhiều không?","Câu hỏi chính phản"],["我去买两张火车票。","Wǒ qù mǎi liǎng zhāng huǒchēpiào.","Tôi đi mua hai vé tàu hỏa.","Lượng từ 张"],["这次旅游很有意思。","Zhè cì lǚyóu hěn yǒu yìsi.","Chuyến du lịch lần này rất thú vị.","很 + 有意思"],["我们在杭州住了三天。","Wǒmen zài Hángzhōu zhùle sān tiān.","Chúng tôi ở Hàng Châu ba ngày.","Bổ ngữ thời lượng"],["他照了很多照片，都很漂亮。","Tā zhàole hěn duō zhàopiàn, dōu hěn piàoliang.","Anh ấy chụp rất nhiều ảnh, ảnh nào cũng đẹp.","V了 + số lượng; 都"],["飞机票都被人买完了。","Fēijīpiào dōu bèi rén mǎiwán le.","Vé máy bay đều bị người ta mua hết rồi.","Câu chữ 被 + bổ ngữ kết quả 完"],["我们是坐火车去的上海。","Wǒmen shì zuò huǒchē qù de Shànghǎi.","Chúng tôi đi Thượng Hải bằng tàu hỏa.","是……的 (nhấn mạnh phương tiện)"]],[["这儿离地铁站很近。","Zhèr lí dìtiězhàn hěn jìn.","Chỗ này cách ga tàu điện ngầm rất gần.","离 (khoảng cách)"],["我们打车去吧。","Wǒmen dǎ chē qù ba.","Chúng ta bắt taxi đi nhé.","Câu liên động + 吧"],["你在下一站下车。","Nǐ zài xià yí zhàn xià chē.","Bạn xuống xe ở trạm tiếp theo.","在 + nơi chốn + V"],["飞机晚点了一个小时。","Fēijī wǎndiǎnle yí ge xiǎoshí.","Máy bay bị trễ một tiếng.","Bổ ngữ thời lượng"],["他开车开得很慢，也很小心。","Tā kāi chē kāi de hěn màn, yě hěn xiǎoxīn.","Anh ấy lái xe rất chậm, cũng rất cẩn thận.","Bổ ngữ trạng thái"],["前面人太多，车开不过去了。","Qiánmiàn rén tài duō, chē kāi bu guòqù le.","Phía trước đông người quá, xe không đi qua được.","Bổ ngữ khả năng 不过去"],["汽车上坐着很多学生。","Qìchē shang zuòzhe hěn duō xuésheng.","Trên xe có rất nhiều học sinh đang ngồi.","Câu tồn hiện V着"],["我们骑车去公园，你看怎么样？","Wǒmen qí chē qù gōngyuán, nǐ kàn zěnmeyàng?","Chúng ta đạp xe đi công viên, bạn thấy thế nào?","……怎么样 (hỏi ý kiến)"]],[["你认识那个女孩儿吗？","Nǐ rènshi nàge nǚháir ma?","Bạn có quen cô gái kia không?","Câu hỏi 吗"],["我们一起去吃饭吧。","Wǒmen yìqǐ qù chī fàn ba.","Chúng ta cùng đi ăn cơm nhé.","一起 + V + 吧"],["他还没给我回电话。","Tā hái méi gěi wǒ huí diànhuà.","Anh ấy vẫn chưa gọi lại cho tôi.","还没 + động từ"],["谢谢你来看我。","Xièxie nǐ lái kàn wǒ.","Cảm ơn bạn đã đến thăm tôi.","谢谢 + cụm động từ"],["朋友们都到了，就等你了。","Péngyoumen dōu dào le, jiù děng nǐ le.","Các bạn đều đến cả rồi, chỉ còn chờ bạn thôi.","就 (chỉ) + 了"],["我们是在大学里认识的。","Wǒmen shì zài dàxué li rènshi de.","Chúng tôi quen nhau ở trường đại học.","是……的 (nhấn mạnh địa điểm)"],["他说的话让我很高兴。","Tā shuō de huà ràng wǒ hěn gāoxìng.","Lời anh ấy nói khiến tôi rất vui.","让 (khiến cho)"],["你把他的电话号码告诉我吧。","Nǐ bǎ tā de diànhuà hàomǎ gàosu wǒ ba.","Bạn cho tôi biết số điện thoại của anh ấy đi.","Câu chữ 把 + 告诉"]],[["我们几点上课？","Wǒmen jǐ diǎn shàngkè?","Chúng ta mấy giờ vào học?","几点 (hỏi giờ)"],["我的作业写完了。","Wǒ de zuòyè xiěwán le.","Bài tập của tôi viết xong rồi.","Bổ ngữ kết quả 完"],["这个字怎么读？","Zhège zì zěnme dú?","Chữ này đọc thế nào?","怎么 + động từ"],["请你再说一遍。","Qǐng nǐ zài shuō yí biàn.","Mời bạn nói lại một lần nữa.","Bổ ngữ động lượng 遍"],["我们班的同学都很努力。","Wǒmen bān de tóngxué dōu hěn nǔlì.","Các bạn lớp tôi đều rất chăm chỉ.","都 + 很 + tính từ"],["你把新词写在本子上吧。","Nǐ bǎ xīn cí xiě zài běnzi shang ba.","Bạn viết từ mới vào vở đi.","Câu chữ 把 + 在"],["黑板上的字你看得清楚吗？","Hēibǎn shang de zì nǐ kàn de qīngchu ma?","Chữ trên bảng bạn nhìn rõ không?","Bổ ngữ khả năng 看得清楚"],["考试快到了，大家都在复习。","Kǎoshì kuài dào le, dàjiā dōu zài fùxí.","Sắp đến kỳ thi rồi, mọi người đều đang ôn tập.","快……了; 在 + V"]],[["我爷爷今年八十岁了。","Wǒ yéye jīnnián bāshí suì le.","Ông tôi năm nay tám mươi tuổi rồi.","Câu vị ngữ danh từ"],["我和姐姐住在一起。","Wǒ hé jiějie zhù zài yìqǐ.","Tôi sống cùng chị gái.","V + 在 + 一起"],["孩子睡着了吗？","Háizi shuìzháo le ma?","Đứa bé ngủ rồi à?","Bổ ngữ kết quả 着 (zháo)"],["周末我们去看奶奶。","Zhōumò wǒmen qù kàn nǎinai.","Cuối tuần chúng tôi đi thăm bà.","Câu liên động"],["妈妈让我把房间打扫干净。","Māma ràng wǒ bǎ fángjiān dǎsǎo gānjìng.","Mẹ bảo tôi dọn phòng cho sạch sẽ.","让 + 把 + bổ ngữ kết quả"],["我弟弟长得跟爸爸一样高。","Wǒ dìdi zhǎng de gēn bàba yíyàng gāo.","Em trai tôi đã cao bằng bố.","跟……一样 + tính từ"],["我们给妈妈买了一个大蛋糕。","Wǒmen gěi māma mǎile yí ge dà dàngāo.","Chúng tôi mua cho mẹ một chiếc bánh kem to.","给 + người + V"],["他每次回家都带很多东西。","Tā měi cì huí jiā dōu dài hěn duō dōngxi.","Mỗi lần về nhà anh ấy đều mang rất nhiều đồ.","每……都……"]],[["你想买什么颜色的？","Nǐ xiǎng mǎi shénme yánsè de?","Bạn muốn mua màu gì?","Cụm chữ 的"],["这些一共多少钱？","Zhèxiē yígòng duōshao qián?","Những thứ này tổng cộng bao nhiêu tiền?","一共 + 多少钱"],["我只有一百块钱。","Wǒ zhǐ yǒu yìbǎi kuài qián.","Tôi chỉ có một trăm tệ.","只 + 有"],["可以用手机买东西吗？","Kěyǐ yòng shǒujī mǎi dōngxi ma?","Có thể dùng điện thoại để mua đồ không?","用 + công cụ + V"],["这个比那个便宜十块钱。","Zhège bǐ nàge piányi shí kuài qián.","Cái này rẻ hơn cái kia mười tệ.","So sánh 比 + số lượng chênh lệch"],["这件衣服我穿着有点儿大。","Zhè jiàn yīfu wǒ chuānzhe yǒudiǎnr dà.","Chiếc áo này tôi mặc thấy hơi rộng.","V着 + 有点儿"],["周末商店里的人特别多。","Zhōumò shāngdiàn li de rén tèbié duō.","Cuối tuần trong cửa hàng rất đông người.","特别 + tính từ"],["我找了半天也没找到。","Wǒ zhǎole bàntiān yě méi zhǎodào.","Tôi tìm mãi mà vẫn không thấy.","Bổ ngữ kết quả 到 (phủ định 没)"]],[["我不太喜欢吃甜的。","Wǒ bú tài xǐhuan chī tián de.","Tôi không thích ăn đồ ngọt lắm.","Cụm chữ 的 (đồ ngọt)"],["你要米饭还是面条？","Nǐ yào mǐfàn háishi miàntiáo?","Bạn muốn cơm hay mì?","Câu hỏi lựa chọn 还是"],["这个菜太贵了。","Zhège cài tài guì le.","Món này đắt quá.","太……了"],["我们去哪儿吃午饭？","Wǒmen qù nǎr chī wǔfàn?","Chúng ta đi đâu ăn trưa?","Đại từ nghi vấn 哪儿"],["你点的菜已经上来了。","Nǐ diǎn de cài yǐjīng shànglái le.","Món bạn gọi đã được mang lên rồi.","Bổ ngữ xu hướng 上来"],["吃饭以前，要先把手洗干净。","Chī fàn yǐqián, yào xiān bǎ shǒu xǐ gānjìng.","Trước khi ăn phải rửa tay sạch trước.","先 + 把 + bổ ngữ kết quả"],["这家店的包子卖完了。","Zhè jiā diàn de bāozi màiwán le.","Bánh bao của tiệm này bán hết rồi.","Bổ ngữ kết quả 完"],["我喝了两杯咖啡，现在睡不着。","Wǒ hēle liǎng bēi kāfēi, xiànzài shuì bu zháo.","Tôi uống hai cốc cà phê, giờ không ngủ được.","Bổ ngữ khả năng 睡不着"]],[["今天是个晴天。","Jīntiān shì ge qíngtiān.","Hôm nay là một ngày nắng đẹp.","Câu chữ 是 + (一)个"],["外面又刮风又下雨。","Wàimiàn yòu guā fēng yòu xià yǔ.","Bên ngoài vừa có gió vừa mưa.","又……又……"],["快要下雨了，回家吧。","Kuàiyào xià yǔ le, huí jiā ba.","Sắp mưa rồi, về nhà thôi.","快要……了"],["今天中午热得很。","Jīntiān zhōngwǔ rè de hěn.","Trưa nay nóng lắm.","Tính từ + 得很"],["听说明天下午有大雨。","Tīngshuō míngtiān xiàwǔ yǒu dà yǔ.","Nghe nói chiều mai có mưa to.","听说 + câu"],["下雨了，我们把门关上吧。","Xià yǔ le, wǒmen bǎ mén guānshang ba.","Mưa rồi, chúng ta đóng cửa lại đi.","Câu chữ 把 + bổ ngữ kết quả 上"],["这几天太冷了，我没出门。","Zhè jǐ tiān tài lěng le, wǒ méi chū mén.","Mấy hôm nay lạnh quá, tôi không ra khỏi nhà.","太……了; 没 + V"],["因为下大雪，飞机不能起飞。","Yīnwèi xià dà xuě, fēijī bù néng qǐfēi.","Vì tuyết rơi dày nên máy bay không thể cất cánh.","因为…… (nguyên nhân)"]],[["我每天早上都锻炼。","Wǒ měitiān zǎoshang dōu duànliàn.","Sáng nào tôi cũng tập thể dục.","每……都……"],["你哪儿不舒服？","Nǐ nǎr bù shūfu?","Bạn khó chịu ở đâu?","Câu hỏi với 哪儿"],["他的病已经好了。","Tā de bìng yǐjīng hǎo le.","Bệnh của anh ấy đã khỏi rồi.","已经……了"],["少喝点儿酒吧。","Shǎo hē diǎnr jiǔ ba.","Uống ít rượu thôi.","少 + V + 点儿"],["走路走得太多，我的脚很疼。","Zǒu lù zǒu de tài duō, wǒ de jiǎo hěn téng.","Đi bộ nhiều quá, chân tôi rất đau.","Bổ ngữ trạng thái"],["他跑完步就去洗澡了。","Tā pǎowán bù jiù qù xǐzǎo le.","Anh ấy chạy bộ xong là đi tắm.","Bổ ngữ kết quả 完 (động từ ly hợp)"],["我感冒了，什么都不想吃。","Wǒ gǎnmào le, shénme dōu bù xiǎng chī.","Tôi bị cảm, chẳng muốn ăn gì.","什么都 + phủ định"],["你如果累了，就休息一会儿。","Nǐ rúguǒ lèi le, jiù xiūxi yíhuìr.","Nếu bạn mệt thì nghỉ một lát.","如果……就……"]],[["我在学做中国菜。","Wǒ zài xué zuò Zhōngguó cài.","Tôi đang học nấu món Trung Quốc.","在 + V (đang tiến hành)"],["这个歌我听过。","Zhège gē wǒ tīngguo.","Bài hát này tôi từng nghe rồi.","Câu chủ đề + V过"],["你喜欢看什么书？","Nǐ xǐhuan kàn shénme shū?","Bạn thích đọc sách gì?","什么 làm định ngữ"],["他很喜欢玩电脑游戏。","Tā hěn xǐhuan wán diànnǎo yóuxì.","Cậu ấy rất thích chơi game máy tính.","很 + 喜欢 + V"],["我一有时间就去图书馆。","Wǒ yì yǒu shíjiān jiù qù túshūguǎn.","Hễ có thời gian là tôi đi thư viện.","一……就…… (hễ… là)"],["电影快开始了，我们进去吧。","Diànyǐng kuài kāishǐ le, wǒmen jìnqù ba.","Phim sắp bắt đầu rồi, chúng ta vào thôi.","快……了 + bổ ngữ xu hướng 进去"],["我的照片被他放到网上了。","Wǒ de zhàopiàn bèi tā fàngdào wǎngshang le.","Ảnh của tôi bị anh ấy đăng lên mạng rồi.","Câu chữ 被 + 到"],["她又会唱歌又会跳舞。","Tā yòu huì chàng gē yòu huì tiàowǔ.","Cô ấy vừa biết hát vừa biết nhảy.","又……又……"]],[["你想去哪儿玩儿？","Nǐ xiǎng qù nǎr wánr?","Bạn muốn đi đâu chơi?","Đại từ nghi vấn 哪儿"],["我们在这儿照张相吧。","Wǒmen zài zhèr zhào zhāng xiàng ba.","Chúng ta chụp một tấm ảnh ở đây nhé.","Động từ ly hợp 照相"],["宾馆的房间很干净。","Bīnguǎn de fángjiān hěn gānjìng.","Phòng khách sạn rất sạch sẽ.","Câu vị ngữ tính từ"],["西安我去过两次。","Xī'ān wǒ qùguo liǎng cì.","Tây An tôi đã đến hai lần.","V过 + bổ ngữ động lượng"],["这次我们玩儿得很开心。","Zhè cì wǒmen wánr de hěn kāixīn.","Lần này chúng tôi chơi rất vui.","Bổ ngữ trạng thái"],["飞机还有半个小时就起飞了。","Fēijī hái yǒu bàn ge xiǎoshí jiù qǐfēi le.","Còn nửa tiếng nữa máy bay cất cánh.","还有……就……了"],["我把地图拿出来看了看。","Wǒ bǎ dìtú ná chūlái kànle kàn.","Tôi lấy bản đồ ra xem qua.","Câu chữ 把 + bổ ngữ xu hướng kép; V了V"],["因为买不到票，所以我们没去。","Yīnwèi mǎi bu dào piào, suǒyǐ wǒmen méi qù.","Vì không mua được vé nên chúng tôi đã không đi.","因为……所以…… + bổ ngữ khả năng"]],[["我家离学校不远。","Wǒ jiā lí xuéxiào bù yuǎn.","Nhà tôi cách trường không xa.","离 (khoảng cách)"],["你可以坐三路车。","Nǐ kěyǐ zuò sān lù chē.","Bạn có thể đi xe buýt số ba.","可以 + V"],["我的自行车坏了。","Wǒ de zìxíngchē huài le.","Xe đạp của tôi hỏng rồi.","了 (thay đổi trạng thái)"],["请大家一个一个上车。","Qǐng dàjiā yí ge yí ge shàng chē.","Mời mọi người lần lượt từng người lên xe.","Lặp số lượng 一个一个"],["过马路的时候要小心车。","Guò mǎlù de shíhou yào xiǎoxīn chē.","Khi qua đường phải cẩn thận xe cộ.","……的时候 + 要"],["你下了飞机就给我打电话。","Nǐ xiàle fēijī jiù gěi wǒ dǎ diànhuà.","Bạn xuống máy bay thì gọi điện cho tôi.","V了……就……"],["出租车开过来了，我们走吧。","Chūzūchē kāi guòlái le, wǒmen zǒu ba.","Taxi chạy đến rồi, chúng ta đi thôi.","Bổ ngữ xu hướng kép 过来"],["今天车少，我们很快就到了。","Jīntiān chē shǎo, wǒmen hěn kuài jiù dào le.","Hôm nay ít xe, chúng tôi đến rất nhanh.","很快就……了"]],[["我明天要去上海。","Wǒ míngtiān yào qù Shànghǎi.","Ngày mai tôi phải đi Thượng Hải.","要 + V (dự định)"],["他今天请假了。","Tā jīntiān qǐngjià le.","Hôm nay anh ấy xin nghỉ.","Động từ ly hợp + 了"],["你的电脑借我用一下。","Nǐ de diànnǎo jiè wǒ yòng yíxià.","Cho tôi mượn máy tính của bạn dùng một chút.","V + 一下"],["这个工作对你很合适。","Zhège gōngzuò duì nǐ hěn héshì.","Công việc này rất hợp với bạn.","对……合适"],["请你把这些东西搬到楼上去。","Qǐng nǐ bǎ zhèxiē dōngxi bāndào lóu shang qù.","Phiền bạn chuyển những đồ này lên tầng trên.","Câu chữ 把 + 到 + nơi chốn + 去"],["他忙了一天，累得不想说话。","Tā mángle yì tiān, lèi de bù xiǎng shuōhuà.","Anh ấy bận cả ngày, mệt đến mức không muốn nói.","Bổ ngữ trình độ 得"],["虽然工作很累，但是我很喜欢。","Suīrán gōngzuò hěn lèi, dànshì wǒ hěn xǐhuan.","Tuy công việc rất mệt nhưng tôi rất thích.","虽然……但是……"],["经理刚才来过一次，你不在。","Jīnglǐ gāngcái láiguo yí cì, nǐ bú zài.","Giám đốc vừa đến một lần, lúc đó bạn không có ở đây.","V过 + bổ ngữ động lượng"]],[["我学汉语学了一年。","Wǒ xué Hànyǔ xuéle yì nián.","Tôi học tiếng Trung được một năm.","Lặp động từ + thời lượng"],["汉字难不难写？","Hànzì nán bu nán xiě?","Chữ Hán có khó viết không?","Câu hỏi chính phản"],["这课的汉字很多。","Zhè kè de Hànzì hěn duō.","Bài này có rất nhiều chữ Hán.","Câu vị ngữ tính từ"],["你的汉语说得真好。","Nǐ de Hànyǔ shuō de zhēn hǎo.","Tiếng Trung của bạn nói hay thật.","Bổ ngữ trạng thái"],["他说得太快了，我听不清楚。","Tā shuō de tài kuài le, wǒ tīng bu qīngchu.","Anh ấy nói nhanh quá, tôi nghe không rõ.","Bổ ngữ trạng thái + bổ ngữ khả năng"],["你每天读一遍课文吧。","Nǐ měitiān dú yí biàn kèwén ba.","Mỗi ngày bạn đọc bài khóa một lượt nhé.","Bổ ngữ động lượng 遍"],["这句话的意思我明白了。","Zhè jù huà de yìsi wǒ míngbai le.","Ý nghĩa câu này tôi hiểu rồi.","Câu chủ đề (tân ngữ đưa lên đầu)"],["你写的汉字比以前好看多了。","Nǐ xiě de Hànzì bǐ yǐqián hǎokàn duō le.","Chữ Hán bạn viết đẹp hơn trước nhiều rồi.","So sánh 比 + 多了"]],[["我家住在三楼。","Wǒ jiā zhù zài sān lóu.","Nhà tôi ở tầng ba.","V + 在 + nơi chốn"],["桌子上放着一杯水。","Zhuōzi shang fàngzhe yì bēi shuǐ.","Trên bàn có đặt một cốc nước.","Câu tồn hiện V着"],["门开着呢，你进来吧。","Mén kāizhe ne, nǐ jìnlái ba.","Cửa đang mở đấy, bạn vào đi.","V着呢; bổ ngữ xu hướng 进来"],["房间里有两张床。","Fángjiān li yǒu liǎng zhāng chuáng.","Trong phòng có hai chiếc giường.","Câu tồn hiện 有 + lượng từ 张"],["我们把旧椅子搬出去了。","Wǒmen bǎ jiù yǐzi bān chūqù le.","Chúng tôi đã chuyển những cái ghế cũ ra ngoài.","Câu chữ 把 + bổ ngữ xu hướng kép 出去"],["妈妈一回来，弟弟就不哭了。","Māma yì huílái, dìdi jiù bù kū le.","Mẹ vừa về là em trai nín khóc ngay.","一……就……"],["小猫从床下面跑出来了。","Xiǎo māo cóng chuáng xiàmiàn pǎo chūlái le.","Con mèo nhỏ từ dưới gầm giường chạy ra.","从 + nơi chốn + bổ ngữ xu hướng kép"],["我们的新家又大又干净。","Wǒmen de xīn jiā yòu dà yòu gānjìng.","Nhà mới của chúng tôi vừa rộng vừa sạch sẽ.","又……又……"]],[["这条裙子真好看。","Zhè tiáo qúnzi zhēn hǎokàn.","Chiếc váy này đẹp thật.","真 + tính từ"],["有没有大一点儿的？","Yǒu méiyǒu dà yìdiǎnr de?","Có cái nào to hơn một chút không?","有没有 + cụm chữ 的"],["你穿这件很漂亮。","Nǐ chuān zhè jiàn hěn piàoliang.","Bạn mặc cái này rất đẹp.","Cụm động từ làm chủ ngữ"],["我先看看别的。","Wǒ xiān kànkan biéde.","Tôi xem cái khác trước đã.","先 + lặp động từ"],["这件衬衫是我妈妈给我买的。","Zhè jiàn chènshān shì wǒ māma gěi wǒ mǎi de.","Chiếc áo sơ mi này là mẹ mua cho tôi.","是……的 (nhấn mạnh người làm)"],["红色的比蓝色的好看一点儿。","Hóngsè de bǐ lánsè de hǎokàn yìdiǎnr.","Cái màu đỏ đẹp hơn cái màu xanh một chút.","So sánh 比 + 一点儿"],["我把新买的鞋穿上了。","Wǒ bǎ xīn mǎi de xié chuānshang le.","Tôi đã đi đôi giày mới mua vào.","Câu chữ 把 + bổ ngữ kết quả 上"],["这件衣服洗了一次就小了。","Zhè jiàn yīfu xǐle yí cì jiù xiǎo le.","Chiếc áo này giặt một lần là bị co lại.","V了 + động lượng + 就"]],[["我饿了，我们吃饭吧。","Wǒ è le, wǒmen chī fàn ba.","Tôi đói rồi, chúng ta ăn cơm thôi.","了 + 吧"],["你会用筷子吗？","Nǐ huì yòng kuàizi ma?","Bạn có biết dùng đũa không?","会 + V"],["这个面包是甜的。","Zhège miànbāo shì tián de.","Chiếc bánh mì này là loại ngọt.","是 + tính từ + 的"],["请再给我一杯水。","Qǐng zài gěi wǒ yì bēi shuǐ.","Làm ơn cho tôi thêm một cốc nước.","再 + 给 hai tân ngữ"],["没吃完的菜，我们带回去吧。","Méi chīwán de cài, wǒmen dài huíqù ba.","Món ăn chưa hết, chúng ta mang về đi.","Bổ ngữ xu hướng kép 回去"],["他做的菜比饭馆的还好吃。","Tā zuò de cài bǐ fànguǎn de hái hǎochī.","Món anh ấy nấu còn ngon hơn ở nhà hàng.","So sánh 比……还……"],["这是我第一次吃饺子。","Zhè shì wǒ dì-yī cì chī jiǎozi.","Đây là lần đầu tiên tôi ăn sủi cảo.","第一次 + V"],["蛋糕被妹妹吃了一半。","Dàngāo bèi mèimei chīle yíbàn.","Chiếc bánh kem bị em gái ăn mất một nửa.","Câu chữ 被 + V了 + số lượng"]],[["现在差五分八点。","Xiànzài chà wǔ fēn bā diǎn.","Bây giờ là tám giờ kém năm phút.","Cách nói giờ với 差"],["我下个月去北京。","Wǒ xià ge yuè qù Běijīng.","Tháng sau tôi đi Bắc Kinh.","Trạng ngữ thời gian"],["你等我一会儿。","Nǐ děng wǒ yíhuìr.","Bạn đợi tôi một lát.","Bổ ngữ thời lượng 一会儿"],["我早就知道了。","Wǒ zǎo jiù zhīdào le.","Tôi biết từ lâu rồi.","早就……了"],["我打算明年去中国留学。","Wǒ dǎsuan míngnián qù Zhōngguó liúxué.","Tôi định sang năm đi Trung Quốc du học.","打算 + V"],["你别着急，时间还早呢。","Nǐ bié zháojí, shíjiān hái zǎo ne.","Bạn đừng vội, thời gian còn sớm mà.","别 + V; 还……呢"],["我们已经等了你半个小时了。","Wǒmen yǐjīng děngle nǐ bàn ge xiǎoshí le.","Chúng tôi đã đợi bạn nửa tiếng rồi.","Bổ ngữ thời lượng (tân ngữ đại từ)"],["你哪天有时间，我们见个面吧。","Nǐ nǎ tiān yǒu shíjiān, wǒmen jiàn ge miàn ba.","Hôm nào bạn có thời gian, chúng ta gặp nhau nhé.","Động từ ly hợp 见面"]],[["你怎么不高兴了？","Nǐ zěnme bù gāoxìng le?","Sao bạn lại không vui thế?","怎么 (hỏi nguyên nhân)"],["别哭了，没关系。","Bié kū le, méi guānxi.","Đừng khóc nữa, không sao đâu.","别……了"],["他对人非常热情。","Tā duì rén fēicháng rèqíng.","Anh ấy rất nhiệt tình với mọi người.","对 + người + tính từ"],["我们都很想你。","Wǒmen dōu hěn xiǎng nǐ.","Chúng tớ đều rất nhớ cậu.","想 (nhớ) + 都"],["听到这件事，大家都很高兴。","Tīngdào zhè jiàn shì, dàjiā dōu hěn gāoxìng.","Nghe được chuyện này, mọi người đều rất vui.","Bổ ngữ kết quả 到"],["我和他是同一天来学校的。","Wǒ hé tā shì tóng yì tiān lái xuéxiào de.","Tôi và cậu ấy đến trường cùng một ngày.","是……的 (nhấn mạnh thời gian)"],["如果有问题，你就来找我吧。","Rúguǒ yǒu wèntí, nǐ jiù lái zhǎo wǒ ba.","Nếu có vấn đề thì bạn cứ đến tìm tôi.","如果……就……"],["他把我送到了家门口。","Tā bǎ wǒ sòngdàole jiā ménkǒu.","Anh ấy đưa tôi đến tận cửa nhà.","Câu chữ 把 + bổ ngữ kết quả 到"]],[["明天学校放假。","Míngtiān xuéxiào fàngjià.","Ngày mai trường được nghỉ.","Câu chủ vị đơn"],["他是我们的汉语老师。","Tā shì wǒmen de Hànyǔ lǎoshī.","Thầy ấy là giáo viên tiếng Trung của chúng tôi.","Câu chữ 是 + định ngữ"],["我忘了带作业本。","Wǒ wàngle dài zuòyèběn.","Tôi quên mang vở bài tập.","忘了 + V"],["请大家把手机关了。","Qǐng dàjiā bǎ shǒujī guān le.","Mời mọi người tắt điện thoại.","Câu chữ 把 (câu cầu khiến)"],["运动会上，我们班得了第一名。","Yùndònghuì shang, wǒmen bān déle dì-yī míng.","Ở hội thao, lớp chúng tôi đạt giải nhất.","V了 + kết quả; số thứ tự 第"],["老师笑着走进了教室。","Lǎoshī xiàozhe zǒujìnle jiàoshì.","Thầy giáo mỉm cười bước vào lớp học.","V着 + V; bổ ngữ xu hướng 进"],["这本词典你用完了还给我吧。","Zhè běn cídiǎn nǐ yòngwánle huán gěi wǒ ba.","Cuốn từ điển này bạn dùng xong thì trả lại tôi nhé.","Bổ ngữ kết quả 完 + 还给"],["这个教室没有那个那么大。","Zhège jiàoshì méiyǒu nàge nàme dà.","Phòng học này không rộng bằng phòng kia.","So sánh 没有……那么……"]],[["我每天九点上班。","Wǒ měitiān jiǔ diǎn shàngbān.","Mỗi ngày tôi đi làm lúc chín giờ.","Trạng ngữ thời gian"],["他在打电话呢。","Tā zài dǎ diànhuà ne.","Anh ấy đang gọi điện thoại.","在……呢 (đang tiến hành)"],["这件事我来做吧。","Zhè jiàn shì wǒ lái zuò ba.","Việc này để tôi làm cho.","来 + V (chủ động nhận việc)"],["你的电话号码是多少？","Nǐ de diànhuà hàomǎ shì duōshao?","Số điện thoại của bạn là bao nhiêu?","Câu hỏi với 多少"],["工作做完了，我们下班吧。","Gōngzuò zuòwán le, wǒmen xiàbān ba.","Việc làm xong rồi, chúng ta tan làm thôi.","Bổ ngữ kết quả 完"],["他已经把那本书还回去了。","Tā yǐjīng bǎ nà běn shū huán huíqù le.","Anh ấy đã mang trả cuốn sách đó rồi.","Câu chữ 把 + bổ ngữ xu hướng kép 回去"],["这个会开了两个多小时。","Zhège huì kāile liǎng ge duō xiǎoshí.","Cuộc họp này kéo dài hơn hai tiếng đồng hồ.","Bổ ngữ thời lượng + 多 (hơn)"],["工作太忙，他很久没回家了。","Gōngzuò tài máng, tā hěn jiǔ méi huí jiā le.","Công việc bận quá, lâu rồi anh ấy không về nhà.","Thời lượng + 没 + V + 了"]],[["你每天运动多长时间？","Nǐ měitiān yùndòng duō cháng shíjiān?","Mỗi ngày bạn vận động bao lâu?","多长时间 (hỏi thời lượng)"],["他踢足球踢得很好。","Tā tī zúqiú tī de hěn hǎo.","Anh ấy đá bóng rất giỏi.","Bổ ngữ trạng thái (lặp động từ)"],["比赛下午三点开始。","Bǐsài xiàwǔ sān diǎn kāishǐ.","Trận đấu bắt đầu lúc ba giờ chiều.","Trạng ngữ thời gian"],["他一周打两次球。","Tā yì zhōu dǎ liǎng cì qiú.","Anh ấy mỗi tuần chơi bóng hai lần.","Bổ ngữ động lượng 次"],["我跑不动了，我们休息一下吧。","Wǒ pǎo bu dòng le, wǒmen xiūxi yíxià ba.","Tôi chạy không nổi nữa, chúng ta nghỉ một chút đi.","Bổ ngữ khả năng 不动"],["球被他踢到外面去了。","Qiú bèi tā tīdào wàimiàn qù le.","Quả bóng bị cậu ấy đá ra ngoài rồi.","Câu chữ 被 + 到……去"],["他一边跑步一边听音乐。","Tā yìbiān pǎobù yìbiān tīng yīnyuè.","Anh ấy vừa chạy bộ vừa nghe nhạc.","一边……一边……"],["学游泳的孩子越来越多了。","Xué yóuyǒng de háizi yuèláiyuè duō le.","Trẻ em học bơi ngày càng nhiều.","越来越"]],[["我刚到家，还没吃饭。","Wǒ gāng dào jiā, hái méi chī fàn.","Tôi vừa về đến nhà, còn chưa ăn cơm.","刚 + V; 还没"],["你的书在我这儿。","Nǐ de shū zài wǒ zhèr.","Sách của bạn ở chỗ tôi.","Người + 这儿 (chỉ nơi chốn)"],["我把灯打开了。","Wǒ bǎ dēng dǎkāi le.","Tôi bật đèn lên rồi.","Câu chữ 把 + bổ ngữ kết quả 开"],["他每天都起得很早。","Tā měitiān dōu qǐ de hěn zǎo.","Ngày nào anh ấy cũng dậy rất sớm.","Bổ ngữ trạng thái"],["我的手机不见了，你看见了吗？","Wǒ de shǒujī bú jiàn le, nǐ kànjiàn le ma?","Điện thoại của tôi không thấy đâu, bạn có thấy không?","Bổ ngữ kết quả 见"],["他穿上衣服就跑出去了。","Tā chuānshang yīfu jiù pǎo chūqù le.","Anh ấy mặc quần áo vào rồi chạy ra ngoài.","Bổ ngữ kết quả 上 + bổ ngữ xu hướng kép 出去"],["门是谁打开的？刚才还关着。","Mén shì shéi dǎkāi de? Gāngcái hái guānzhe.","Cửa là ai mở thế? Lúc nãy vẫn còn đóng.","是……的 (hỏi người thực hiện) + 着"],["离家虽然远，但是我过得很好。","Lí jiā suīrán yuǎn, dànshì wǒ guò de hěn hǎo.","Tuy xa nhà nhưng tôi sống rất tốt.","虽然……但是…… + bổ ngữ trạng thái"]]];
+const N=8;
+const $=id=>document.getElementById(id);
+const KEY="hskk_tth_hsk3_40de_v1";
+let hist={};try{hist=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(hist))}catch(e){}};
+let runScored=false;
+let cur=0, gender="F", running=false, token=0, done=new Set(), qi=-1, t0=0, clk=null;
+const C=2*Math.PI*52; $("arc").style.strokeDasharray=C; $("arc").style.strokeDashoffset=0;
+const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+":"+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")};
+const mmss=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+const today=d=>{d=new Date(d);return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear()};
+
+/* ---------- Danh sách đề ---------- */
+function renderTests(){
+  $("tests").innerHTML="";
+  T.forEach((_,k)=>{
+    const h=hist[k]||[],last=h[h.length-1];
+    const li=document.createElement("li"),b=document.createElement("button");
+    b.setAttribute("aria-current",k===cur);
+    b.innerHTML=`<span class="nm">Đề ${k+1}</span><span class="st${last?" ok":""}">${last?(last.scored?"Đúng ":"Đã làm ")+last.score+"/"+N:"Chưa làm"}</span>`;
+    b.onclick=()=>{if(running&&!confirmSwitch())return;select(k)};
+    li.appendChild(b);$("tests").appendChild(li);
+  });
+}
+function confirmSwitch(){stopTest(true);return true}
+function select(k){
+  cur=k;done=new Set();qi=-1;
+  $("title").innerHTML=`Đề ${k+1}<span>听后重复</span>`;
+  resetStage();$("last").textContent="";renderTests();renderGrid();renderHist();$("clock").textContent="00:00";
+}
+/* ---------- Bảng câu ---------- */
+function renderGrid(){
+  $("grid").innerHTML="";
+  for(let i=0;i<N;i++){const b=document.createElement("button");b.textContent=i+1;
+    b.className=(done.has(i)?"done":"")+(i===qi&&running?" cur":"");
+    b.title=done.has(i)?"Đã làm":"Chưa làm";
+    b.onclick=()=>{if(!running)previewQ(i)};$("grid").appendChild(b);}
+  $("nDone").textContent=done.size;$("nTodo").textContent=N-done.size;
+}
+/* ---------- Lịch sử ---------- */
+function renderHist(){
+  const h=hist[cur]||[];
+  if(!h.length){$("hist").innerHTML=`<tr><td colspan="4" class="empty">Em chưa làm đề này. Bấm “Bắt đầu làm bài” để làm.</td></tr>`;return;}
+  $("hist").innerHTML=h.slice().reverse().map((r,j)=>`<tr><td>${r.name?`<b>${esc(r.name)}</b><br>`:""}${today(r.at)}<br><span class="tag">Luyện tập</span><span class="tag">Speaking</span></td><td class="num">${r.score}/${N}${r.scored?" câu đúng":" câu đã làm"}${r.scored?`<small>Điểm TB ${r.avg}%</small>`:`<small>Không chấm điểm</small>`}</td><td class="num">${fmt(r.sec)}</td><td><button class="link" data-r="${h.length-1-j}">Xem chi tiết</button></td></tr>`).join("");
+  $("hist").querySelectorAll(".link").forEach(b=>b.onclick=()=>detail(+b.dataset.r));
+}
+function detail(r){
+  const rec=hist[cur][r];
+  $("mT").textContent=`Đề ${cur+1} · Chi tiết bài làm`;
+  $("mSub").innerHTML=`${rec.name?`Học sinh: <b>${esc(rec.name)}</b> · `:""}Ngày ${today(rec.at)} · Kết quả <b>${rec.score}/${N}</b>${rec.scored?` câu đúng (từ 80% trở lên) · Điểm TB <b>${rec.avg}%</b>`:" câu đã làm"} · Thời gian ${fmt(rec.sec)}`;
+  const aud=audioStore[cur+"_"+rec.at]||{};
+  $("mList").innerHTML=T[cur].map((s,i)=>{
+    const y=rec.done.includes(i),it=(rec.items||{})[i];
+    let main=`<div class="h">${s[0]}</div>`,right=`<span class="s ${y?"y":"n"}">${y?"Đã làm":"Chưa làm"}</span>`,extra="";
+    if(rec.scored&&y&&it){
+      main=`<div class="h cmp">${grade(s[0],[it.said]).html}</div>`;
+      right=`<span class="sc ${it.pct>=80?"g":it.pct>=50?"m":"b"}">${it.pct}%</span>`;
+      extra=`<div class="said"><b>Em nói:</b> ${it.said?esc(it.said):"<i>(máy không nghe thấy)</i>"}</div>`;
+    }
+    if(aud[i]) extra+=`<div><audio controls preload="none" src="${aud[i].url}"></audio><a class="dl" href="${aud[i].url}" download="De${cur+1}_Cau${i+1}.${aud[i].ext}">Tải bản ghi</a></div>`;
+    return `<li><span class="n">${i+1}</span><div>${main}<div class="p">${s[1]}</div><div class="v">${s[2]}</div><div class="gp">📌 ${s[3]}</div>${extra}</div><div class="side-r">${right}</div></li>`}).join("")
+    +(rec.scored||Object.keys(aud).length?`<p class="hint" style="margin-top:10px">Chữ <span style="color:var(--green)">xanh</span> là em đã nhắc lại đúng, chữ <span style="color:#d0233a">đỏ</span> là thiếu hoặc sai. ${Object.keys(aud).length?"Bấm ▶ để nghe lại giọng em và so với giọng mẫu.":"Bản ghi âm chỉ nghe được ngay sau khi làm bài, khi chưa đóng trang."}</p>`:"");
+  $("modal").hidden=false;$("mClose").focus();
+}
+$("mClose").onclick=()=>$("modal").hidden=true;
+$("modal").onclick=e=>{if(e.target.id==="modal")$("modal").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").hidden=true});
+
+/* ---------- Giọng đọc phổ thông đại lục ---------- */
+const synth=window.speechSynthesis;let voices=[],vF=null,vM=null,fakeM=false;
+const FEM=/xiaoxiao|xiaoyi|xiaohan|xiaomo|xiaoxuan|xiaorui|xiaochen|xiaomeng|xiaoqiu|xiaozhen|xiaoyan|huihui|yaoyao|tingting|lili|shasha|female|女|google/i;
+const MAL=/yunxi|yunyang|yunjian|yunfeng|yunhao|yunze|yunye|yunjie|kangkang|male|男|li-?mu|liang/i;
+const DIALECT=/liaoning|shaanxi|sichuan|henan|shandong|northeast|xiaobei|xiaoni|yunxia|taiwan|hong ?kong|cantonese|粤|臺|台|香港|hanhan|zhiwei|yating|hiugaai|hiumaan|wanlung|sinji|meijia|xiaoshuang|xiaoyou|child|kid|儿童|童/i;
+const PF=["xiaoxiao","xiaoyi","huihui","yaoyao","tingting","xiaochen","google"],PM=["yunxi","yunjian","yunyang","kangkang","li-mu","limu","yunze"];
+const rank=(v,p)=>{const n=v.name.toLowerCase();let r=p.findIndex(x=>n.includes(x));r=r<0?99:r;if(/natural|online/i.test(v.name))r-=.5;return r};
+function loadVoices(){
+  voices=(synth?synth.getVoices():[]).filter(v=>/^(zh|cmn)[-_](cn|hans)/i.test(v.lang)&&!DIALECT.test(v.name));
+  const f=voices.filter(v=>FEM.test(v.name)&&!MAL.test(v.name.replace(/female/i,""))).sort((a,b)=>rank(a,PF)-rank(b,PF));
+  const m=voices.filter(v=>MAL.test(v.name)&&!/female/i.test(v.name)).sort((a,b)=>rank(a,PM)-rank(b,PM));
+  vF=f[0]||voices.find(v=>!m.includes(v))||voices[0]||null; vM=m[0]||vF; fakeM=!m.length;
+  const n=$("note");
+  if(!synth){n.hidden=false;n.textContent="Trình duyệt này không đọc được tiếng Trung. Hãy mở file bằng Chrome, Edge hoặc Safari.";return}
+  if(!voices.length){n.hidden=false;n.innerHTML="Máy chưa có giọng phổ thông Trung Quốc đại lục. Hãy mở file bằng <b>Microsoft Edge</b> (giọng Xiaoxiao nữ, Yunxi nam), hoặc trên iPhone vào Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Trung (Trung Quốc đại lục) để tải giọng Tingting (nữ) / Li-mu (nam).";$("vname").textContent="";return}
+  const sh=v=>v?v.name.replace(/Microsoft |Google |Online|\(Natural\)|- Chinese.*|Chinese.*|普通话.*/gi,"").trim()||v.name:"–";
+  $("vname").textContent="Đang dùng: Nữ – "+sh(vF)+" · Nam – "+(fakeM?"giả lập (hạ cao độ)":sh(vM));
+  if(fakeM){n.hidden=false;n.innerHTML="Máy này chưa có giọng <b>nam phổ thông chuẩn</b>, giọng nam đang được giả lập bằng cách hạ cao độ nhẹ. Để có giọng nam chuẩn: mở file bằng <b>Microsoft Edge</b> (giọng Yunxi), hoặc trên iPhone vào Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Trung (Trung Quốc đại lục) → tải giọng <b>Li-mu</b>.";}else n.hidden=true;
+}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}
+function say(text,g){return new Promise(res=>{
+  if(!synth||!vF){setTimeout(res,600);return}
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(text),v=g==="M"?vM:vF;u.voice=v;u.lang=v.lang;u.rate=+$("rate").value;u.pitch=(g==="M"&&fakeM)?.78:1;
+  let fin=false;const end=()=>{if(!fin){fin=true;clearTimeout(to);res()}};
+  const to=setTimeout(end,text.length*450/u.rate+4000);
+  u.onend=u.onerror=end;synth.speak(u);
+})}
+/* ---------- Tiếng bíp ---------- */
+let ac=null;
+function beep(){return new Promise(res=>{
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();
+    const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=1000;
+    const t=ac.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.02);g.gain.setValueAtTime(.35,t+.38);g.gain.linearRampToValueAtTime(0,t+.45);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5);
+  }catch(e){}
+  setTimeout(res,550);
+})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pickG=i=>gender==="A"?(i%2?"M":"F"):gender;
+
+/* ---------- Chấm nội dung + ghi âm ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let stream=null,curStop=null,items={},audioNow={};const audioStore={};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const D="零一二三四五六七八九";
+function cnNum(str){const n=+str;if(str.length>1&&str[0]==="0")return[...str].map(d=>D[d]).join("");if(n<10)return D[n];if(n<20)return"十"+(n%10?D[n%10]:"");
+  const u=["","十","百","千","万"],ds=String(n).split("");let s="",z=false;ds.forEach((d,k)=>{const p=ds.length-1-k;if(d==="0")z=true;else{if(z&&s)s+="零";z=false;s+=D[d]+(u[p]||"")}});return s;}
+const isHan=c=>/[一-鿿]/.test(c);
+const SUB={"她":"他","它":"他","得":"的","地":"的","两":"二","哪":"那","在":"再"};
+const sub=c=>SUB[c]||c;
+const norm=t=>[...String(t).replace(/\d+/g,cnNum)].filter(c=>isHan(c)&&c!=="儿").map(sub);
+function lcs(a,b){const m=a.length,n=b.length,T=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)T[i][j]=a[i]===b[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+  const hit=new Set();let i=0,j=0;while(i<m&&j<n){if(a[i]===b[j]){hit.add(i);i++;j++}else if(T[i+1][j]>=T[i][j+1])i++;else j++}return{hit,len:T[0][0]};}
+function grade(target,alts){
+  const tgt=norm(target);let best={hit:new Set(),said:alts[0]||"",pct:0};
+  alts.forEach(a=>{if(!a)return;const s=norm(a),r=lcs(tgt,s);
+    const extra=Math.max(0,s.length-r.len);                       // chữ thừa bị trừ nhẹ
+    const pct=Math.max(0,Math.round(100*(r.len-0.5*extra)/tgt.length));
+    if(pct>best.pct||!best.said)best={hit:r.hit,said:a,pct}});
+  let k=0,html="";[...target].forEach(c=>{if(!isHan(c)||c==="儿")html+=`<span class="nu">${c}</span>`;else html+=`<span class="${best.hit.has(k++)?"ok":"no"}">${c}</span>`});
+  return {pct:Math.min(100,best.pct),html,said:best.said};
+}
+async function initMic(){
+  if(stream)return true;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});return true}catch(e){return false}
+}
+function startCapture(){
+  const out={fin:[],interim:"",err:null};let rec=null,mr=null,chunks=[];
+  if(stream&&window.MediaRecorder){try{mr=new MediaRecorder(stream);mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};mr.start()}catch(e){mr=null}}
+  let srDone=Promise.resolve();
+  if(SR){rec=new SR();rec.lang="zh-CN";rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=3;
+    srDone=new Promise(res=>{rec.onresult=e=>{const fin=[];let it="";for(const r of e.results){if(r.isFinal)fin.push([...r].map(a=>a.transcript));else it+=r[0].transcript}out.fin=fin;out.interim=it};
+      rec.onerror=e=>{out.err=e.error};rec.onend=res});
+    try{rec.start()}catch(e){out.err="start"}}
+  return async(abort)=>{
+    if(rec){try{abort?rec.abort():rec.stop()}catch(e){}}
+    const mrDone=new Promise(res=>{if(!mr||mr.state==="inactive")return res();mr.onstop=res;try{mr.stop()}catch(e){res()}});
+    if(!abort)await Promise.race([Promise.all([srDone,mrDone]),wait(2200)]);
+    if(rec){try{rec.abort()}catch(e){}}
+    const main=out.fin.map(a=>a[0]).join("")+out.interim,alts=[main];
+    if(out.fin.length===1)out.fin[0].slice(1).forEach(a=>alts.push(a+out.interim));
+    let blob=null,ext="webm";if(chunks.length){const ty=chunks[0].type||(mr&&mr.mimeType)||"audio/webm";blob=new Blob(chunks,{type:ty});ext=/mp4|aac|m4a/.test(ty)?"m4a":/ogg/.test(ty)?"ogg":"webm"}
+    return{alts:alts.filter(Boolean),err:out.err,blob,ext};
+  };
+}
+function micStatus(){
+  const on=$("useMic").checked;
+  $("micSt").innerHTML=!on?"🎤 Chấm điểm: <b class='off'>đang tắt</b>":!SR?"🎤 Chấm điểm: <b class='off'>trình duyệt không hỗ trợ</b>":"🎤 Chấm điểm: <b class='on'>đang bật</b>";
+}
+if(!SR){$("micNote").hidden=false;$("micNote").innerHTML="Trình duyệt này chưa chấm điểm được (vẫn ghi âm nếu cho phép micro). Để được chấm điểm, hãy mở file bằng <b>Chrome</b> (máy tính, Android) hoặc <b>Safari</b> (iPhone/iPad).";}
+micStatus();$("useMic").onchange=micStatus;
+
+/* ---------- Làm bài ---------- */
+function setRing(frac){$("arc").style.strokeDashoffset=C*(1-frac)}
+function resetStage(){
+  const g=+$("gap").value;
+  $("qno").textContent=N+" câu · khoảng "+Math.max(1,Math.round((N*(g+6))/60))+" phút";
+  $("big").textContent=g;$("bigL").textContent="giây / câu";setRing(1);
+  $("phase").className="phase";$("phase").textContent="Bấm “Bắt đầu làm bài” khi em đã sẵn sàng";
+  $("han").textContent="";$("py").hidden=true;
+  $("start").hidden=false;$("start").textContent=(hist[cur]||[]).length?"↻ Làm lại đề này":"▶ Bắt đầu làm bài";$("stop").hidden=true;
+}
+function showText(i){
+  const s=T[cur][i];$("han").textContent=s[0];$("han").classList.toggle("hide",!$("showHan").checked);
+  $("py").textContent=s[1];$("py").hidden=!$("showHan").checked;
+}
+async function startTest(){
+  const nm=$("stuName").value.trim().replace(/\s+/g," ");
+  if(!nm){$("stuBox").classList.add("err");$("stuMsg").hidden=false;$("stuName").focus();return}
+  stuName=nm;$("stuName").disabled=true;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+  let scoring=false,recording=false;
+  if($("useMic").checked){
+    $("phase").className="phase";$("phase").textContent="Đang xin quyền dùng micro…";
+    const ok=await initMic();recording=ok&&!!window.MediaRecorder;scoring=!!SR&&ok;
+    if(!ok){$("micNote").hidden=false;$("micNote").innerHTML="Chưa cho phép dùng micro nên bài làm <b>không được chấm điểm và ghi âm</b>. Bấm biểu tượng ổ khóa hoặc micro trên thanh địa chỉ, chọn <b>Cho phép</b>, rồi làm lại.";}
+  }
+  running=true;const tk=++token;done=new Set();qi=-1;items={};audioNow={};runScored=scoring;$("last").textContent="";
+  $("start").hidden=true;$("stop").hidden=false;
+  t0=Date.now();clearInterval(clk);clk=setInterval(()=>$("clock").textContent=mmss(Math.floor((Date.now()-t0)/1000)),500);
+  renderGrid();
+  for(let i=0;i<N;i++){
+    if(tk!==token)return;
+    qi=i;renderGrid();showText(i);
+    $("qno").textContent=`Câu ${i+1} / ${N}`;
+    $("phase").className="phase listen";$("phase").textContent="🎧 Em hãy nghe…";
+    $("big").textContent="🎧";$("bigL").textContent="";setRing(1);
+    await wait(700);if(tk!==token)return;
+    await say(T[cur][i][0],pickG(i));if(tk!==token)return;
+    await beep();if(tk!==token)return;
+    const g=+$("gap").value;
+    $("phase").className="phase speak";$("phase").textContent="🗣 Mời em nhắc lại!";$("bigL").textContent="giây";
+    const cap=(stream&&$("useMic").checked)?startCapture():null;curStop=cap;
+    if(cap)$("last").innerHTML=`<span class="rec">Đang ghi âm</span>`;
+    const tEnd=Date.now()+g*1000;
+    while(Date.now()<tEnd){
+      if(tk!==token)return;
+      const left=(tEnd-Date.now())/1000;$("big").textContent=Math.ceil(left);setRing(left/g);
+      await wait(100);
+    }
+    setRing(0);
+    if(cap){
+      $("phase").className="phase";$("phase").textContent="⏳ Đang chấm…";$("big").textContent="…";
+      const out=await cap();curStop=null;if(tk!==token)return;
+      if(out.blob)audioNow[i]={url:URL.createObjectURL(out.blob),ext:out.ext};
+      if(runScored){const r=grade(T[cur][i][0],out.alts);items[i]={pct:r.pct,said:r.said};
+        $("last").innerHTML=`Câu ${i+1}: <span class="sc ${r.pct>=80?"g":r.pct>=50?"m":"b"}">${r.pct}%</span> ${r.pct>=80?"Tốt lắm!":r.said?"Xem lại chữ sai sau khi làm xong":"Máy chưa nghe thấy em"}`;}
+      else $("last").textContent=`Câu ${i+1}: đã ghi âm`;
+    }
+    done.add(i);renderGrid();
+  }
+  finish(tk);
+}
+function finish(tk){
+  if(tk!==undefined&&tk!==token)return;
+  $("stuName").disabled=false;
+  token++;running=false;clearInterval(clk);if(synth)synth.cancel();
+  if(curStop){curStop(true);curStop=null}
+  const sec=Math.max(1,Math.round((Date.now()-t0)/1000)),at=Date.now();
+  const rec={at,name:stuName,score:done.size,sec,done:[...done]};
+  if(runScored){const ps=[...done].map(i=>items[i]?items[i].pct:0);rec.scored=true;rec.items=items;
+    rec.avg=Math.round(ps.reduce((a,b)=>a+b,0)/N);rec.score=ps.filter(p=>p>=80).length;}
+  (hist[cur]=hist[cur]||[]).push(rec);save();
+  if(Object.keys(audioNow).length)audioStore[cur+"_"+at]=audioNow;
+  qi=-1;renderGrid();renderTests();renderHist();resetStage();
+  $("phase").className="phase";
+  if(rec.scored){$("phase").innerHTML=`Đúng <b>${rec.score}/${N}</b> câu · Điểm TB <b>${rec.avg}%</b> · ${fmt(sec)}`;$("big").textContent=rec.score;$("bigL").textContent="/ "+N+" câu đúng";setRing(rec.score/N);}
+  else{$("phase").innerHTML=`Hoàn thành <b>${done.size}/${N}</b> câu trong ${fmt(sec)}.`;$("big").textContent=done.size;$("bigL").textContent="/ "+N+" câu";setRing(done.size/N);}
+  $("last").innerHTML=`<button class="link" id="seeNow">Xem chi tiết bài vừa làm</button>`;$("seeNow").onclick=()=>detail(hist[cur].length-1);
+}
+function stopTest(){if(running)finish()}
+$("start").onclick=startTest;$("stop").onclick=()=>stopTest();
+async function previewQ(i){
+  const tk=++token;qi=i;showText(i);$("han").classList.remove("hide");$("py").hidden=false;
+  $("qno").textContent=`Nghe lại câu ${i+1}`;$("phase").className="phase listen";$("phase").textContent="🎧 Đang đọc…";
+  await say(T[cur][i][0],pickG(i));if(tk===token){$("phase").className="phase";$("phase").textContent="Bấm số câu khác để nghe tiếp, hoặc bấm “Bắt đầu làm bài”.";}
+}
+
+/* ---------- Cài đặt ---------- */
+[["gF","F"],["gM","M"],["gA","A"]].forEach(([id,g])=>$(id).onclick=()=>{gender=g;["gF","gM","gA"].forEach(x=>$(x).setAttribute("aria-pressed",x===id))});
+$("rate").oninput=e=>$("rateV").textContent=(+e.target.value).toFixed(2)+"×";
+$("gap").oninput=e=>{$("gapV").textContent=e.target.value+" giây";$("gTxt").textContent=e.target.value;if(!running)resetStage()};
+$("showHan").onchange=()=>{if(qi>=0)showText(qi)};
+
+let stuName="";
+try{stuName=localStorage.getItem(KEY+"_name")||""}catch(e){}
+$("stuName").value=stuName;
+const showWho=()=>{const v=$("stuName").value.trim();$("who").textContent=v?"👤 "+v:"";};
+$("stuName").oninput=()=>{$("stuBox").classList.remove("err");$("stuMsg").hidden=true;showWho();try{localStorage.setItem(KEY+"_name",$("stuName").value.trim())}catch(e){}};
+showWho();
+select(0);
+</script>
+</body></html>
