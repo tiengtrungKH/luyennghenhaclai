@@ -31,6 +31,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .stu input:focus{outline:2px solid var(--rose-dk);outline-offset:1px}
 .stu.err input{border-color:#d0233a;background:#fff3f3}
 .stu .msg{flex-basis:100%;font-size:.85rem;color:#d0233a;font-weight:600}
+.wavbox{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center;margin-top:8px}
+.wavbox .wavmsg{flex-basis:100%;font-size:.85rem;color:var(--muted);text-align:center}
+.box .wavbox{justify-content:flex-start;margin:0 0 12px}.box .wavbox .wavmsg{text-align:left}
 .who{font-size:.85rem;color:var(--ink);margin-top:4px;font-weight:600;word-break:break-word}
 .top h1 small{display:block;font-size:.82rem;font-weight:500;color:var(--muted)}
 .app{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr) 250px;gap:16px;align-items:start}
@@ -241,7 +244,7 @@ td small{display:block;color:var(--muted);font-size:.8rem}
 
 <div class="modal" id="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mT">
   <button class="btn ghost x" id="mClose">Đóng</button>
-  <h3 id="mT">Chi tiết</h3><div class="sub" id="mSub"></div><ol id="mList"></ol>
+  <h3 id="mT">Chi tiết</h3><div class="sub" id="mSub"></div><div id="mWav"></div><ol id="mList"></ol>
 </div></div>
 
 <script>
@@ -297,6 +300,7 @@ function detail(r){
   $("mT").textContent=`Đề ${cur+1} · Chi tiết bài làm`;
   $("mSub").innerHTML=`${rec.name?`Học sinh: <b>${esc(rec.name)}</b> · `:""}Ngày ${today(rec.at)} · Kết quả <b>${rec.score}/${N}</b>${rec.scored?` câu đúng (từ 80% trở lên) · Điểm TB <b>${rec.avg}%</b>`:" câu đã làm"} · Thời gian ${fmt(rec.sec)}`;
   const aud=audioStore[cur+"_"+rec.at]||{};
+  wavBox($("mWav"),cur,rec);
   $("mList").innerHTML=T[cur].map((s,i)=>{
     const y=rec.done.includes(i),it=(rec.items||{})[i];
     let main=`<div class="h">${s[0]}</div>`,right=`<span class="s ${y?"y":"n"}">${y?"Đã làm":"Chưa làm"}</span>`,extra="";
@@ -408,6 +412,58 @@ function micStatus(){
 if(!SR){$("micNote").hidden=false;$("micNote").innerHTML="Trình duyệt này chưa chấm điểm được (vẫn ghi âm nếu cho phép micro). Để được chấm điểm, hãy mở file bằng <b>Chrome</b> (máy tính, Android) hoặc <b>Safari</b> (iPhone/iPad).";}
 micStatus();$("useMic").onchange=micStatus;
 
+/* ---------- Ghép bản ghi cả đề thành 1 file WAV ---------- */
+const WSR=16000;
+const slug=s=>String(s||"HocSinh").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").replace(/[^A-Za-z0-9]+/g,"")||"HocSinh";
+function toMono(buf){const n=buf.length,out=new Float32Array(n);for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let k=0;k<n;k++)out[k]+=d[k]/buf.numberOfChannels}return out}
+function resample(x,from){if(from===WSR)return x;const r=from/WSR,n=Math.floor(x.length/r),y=new Float32Array(n);for(let k=0;k<n;k++){const p=k*r,i=Math.floor(p),f=p-i;y[k]=(x[i]||0)*(1-f)+(x[i+1]||0)*f}return y}
+function normalize(y){let m=0;for(let k=0;k<y.length;k++){const a=Math.abs(y[k]);if(a>m)m=a}if(m>0.01&&m<0.9){const g=0.9/m;for(let k=0;k<y.length;k++)y[k]*=g}return y}
+const silence=s=>new Float32Array(Math.round(s*WSR));
+function tone(d,f){const a=new Float32Array(Math.round(d*WSR)),e=Math.round(.006*WSR);for(let k=0;k<a.length;k++){const env=Math.min(1,k/e,(a.length-k)/e);a[k]=.35*env*Math.sin(2*Math.PI*f*k/WSR)}return a}
+function decodeBlob(ctx,url){return fetch(url).then(r=>r.arrayBuffer()).then(ab=>new Promise((res,rej)=>{const p=ctx.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)}))}
+function encodeWav(parts){
+  const len=parts.reduce((a,p)=>a+p.length,0),buf=new ArrayBuffer(44+len*2),v=new DataView(buf);
+  const w=(o,s)=>{for(let k=0;k<s.length;k++)v.setUint8(o+k,s.charCodeAt(k))};
+  w(0,"RIFF");v.setUint32(4,36+len*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,WSR,true);v.setUint32(28,WSR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,len*2,true);
+  let o=44;parts.forEach(p=>{for(let k=0;k<p.length;k++){const s=Math.max(-1,Math.min(1,p[k]));v.setInt16(o,s<0?s*0x8000:s*0x7fff,true);o+=2}});
+  return new Blob([buf],{type:"audio/wav"});
+}
+async function buildWav(aud){
+  const AC=window.AudioContext||window.webkitAudioContext,ctx=new AC();const parts=[tone(.5,660),silence(.7)];let ok=0;
+  for(let i=0;i<N;i++){
+    for(let b=0;b<=i;b++)parts.push(tone(.09,1000),silence(.08));   // số tiếng "tít" = số thứ tự câu
+    parts.push(silence(.5));
+    let y=null;
+    if(aud[i]){try{const buf=await decodeBlob(ctx,aud[i].url);y=normalize(resample(toMono(buf),buf.sampleRate));ok++}catch(e){}}
+    parts.push(y||silence(1),silence(.9));
+  }
+  try{ctx.close()}catch(e){}
+  return {blob:encodeWav(parts),ok};
+}
+function dlBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+function wavBox(el,testIdx,rec){
+  const aud=audioStore[testIdx+"_"+rec.at];
+  if(!aud||!Object.keys(aud).length){el.innerHTML="";return}
+  const d=new Date(rec.at),ds=String(d.getDate()).padStart(2,"0")+String(d.getMonth()+1).padStart(2,"0")+d.getFullYear();
+  const name=`${slug(rec.name)}_De${testIdx+1}_${ds}.wav`;
+  el.innerHTML=`<div class="wavbox"><button class="btn" type="button">⬇ Tải bản ghi cả đề (1 file)</button><span class="wavmsg">Ghép 8 câu thành 1 file <b>${esc(name)}</b> để gửi cho thầy cô.</span></div>`;
+  const btn=el.querySelector("button"),msg=el.querySelector(".wavmsg");
+  btn.onclick=async()=>{
+    btn.disabled=true;btn.textContent="⏳ Đang ghép file…";
+    let r;try{r=await buildWav(aud)}catch(e){btn.disabled=false;btn.textContent="⬇ Tải bản ghi cả đề (1 file)";msg.textContent="Không ghép được file trên trình duyệt này. Em tải từng câu trong “Xem chi tiết” nhé.";return}
+    const file=new File([r.blob],name,{type:"audio/wav"}),mb=(r.blob.size/1048576).toFixed(1);
+    dlBlob(r.blob,name);
+    btn.disabled=false;btn.textContent="⬇ Tải lại file";btn.onclick=()=>dlBlob(r.blob,name);
+    const canShare=navigator.canShare&&navigator.canShare({files:[file]});
+    msg.innerHTML=`Đã tạo <b>${esc(name)}</b> (${mb} MB, ${r.ok}/${N} câu có tiếng). ${canShare?"":"Em gửi file vừa tải cho thầy cô qua Zalo nhé."}`;
+    if(r.ok<N)msg.innerHTML+=` <br>Câu không có tiếng được để trống.`;
+    if(canShare){const sb=document.createElement("button");sb.className="btn ghost";sb.type="button";sb.textContent="📤 Gửi qua Zalo / chia sẻ";
+      sb.onclick=()=>navigator.share({files:[file],title:name,text:`Bài nghe nhắc lại – ${rec.name||""} – Đề ${testIdx+1}`}).catch(()=>{});
+      btn.after(sb);}
+  };
+}
+
 /* ---------- Làm bài ---------- */
 function setRing(frac){$("arc").style.strokeDashoffset=C*(1-frac)}
 function resetStage(){
@@ -484,7 +540,7 @@ function finish(tk){
   $("phase").className="phase";
   if(rec.scored){$("phase").innerHTML=`Đúng <b>${rec.score}/${N}</b> câu · Điểm TB <b>${rec.avg}%</b> · ${fmt(sec)}`;$("big").textContent=rec.score;$("bigL").textContent="/ "+N+" câu đúng";setRing(rec.score/N);}
   else{$("phase").innerHTML=`Hoàn thành <b>${done.size}/${N}</b> câu trong ${fmt(sec)}.`;$("big").textContent=done.size;$("bigL").textContent="/ "+N+" câu";setRing(done.size/N);}
-  $("last").innerHTML=`<button class="link" id="seeNow">Xem chi tiết bài vừa làm</button>`;$("seeNow").onclick=()=>detail(hist[cur].length-1);
+  $("last").innerHTML=`<button class="link" id="seeNow">Xem chi tiết bài vừa làm</button><div id="wavNow"></div>`;$("seeNow").onclick=()=>detail(hist[cur].length-1);wavBox($("wavNow"),cur,rec);
 }
 function stopTest(){if(running)finish()}
 $("start").onclick=startTest;$("stop").onclick=()=>stopTest();
