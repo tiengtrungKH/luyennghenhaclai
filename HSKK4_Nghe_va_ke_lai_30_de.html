@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HSKK 4 · Nghe và kể lại 听后复述 · 30 đề</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fff4f5; --surface:#ffffff; --ink:#3b2428; --muted:#8c6a70; --line:#f4cdd3;
+  --rose:#e46f7d; --rose-dk:#c94a5b; --rose-soft:#fde4e8; --rose-mid:#f8b9c2;
+  --done:#e2620c; --tag:#f5a742; --green:#3d8b62;
+  --f-ui:"Segoe UI","Be Vietnam Pro",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-han:"Noto Serif SC","Songti SC","STSong","SimSun","Noto Sans SC","Microsoft YaHei",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.main>*,.side>*{min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.5;
+  padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:16px 40px}
+button,input{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--rose-dk);outline-offset:2px}
+.top{max-width:1240px;margin:0 auto 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#f59a8b,#f7b37a);color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:1.15rem;font-weight:800;letter-spacing:-.04em}
+.top h1{margin:0;font-size:1.2rem;line-height:1.2}
+.top h1 small{display:block;font-size:.82rem;font-weight:500;color:var(--muted)}
+.app{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr) 250px;gap:16px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.ph{padding:12px 14px;border-bottom:1px solid var(--line);font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--rose-dk);background:var(--rose-soft);border-radius:14px 14px 0 0}
+.tests{list-style:none;margin:0;padding:8px;display:grid;gap:4px;max-height:78vh;overflow:auto}
+.tests button{width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:8px 10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tests button:hover{background:var(--rose-soft)}
+.tests button[aria-current="true"]{background:var(--rose);color:#fff}
+.tests .nm{font-weight:600}
+.tests .st{font-size:.75rem;padding:1px 8px;border-radius:99px;background:var(--bg);color:var(--muted);white-space:nowrap}
+.tests .st.ok{background:var(--done);color:#fff}
+.tests button[aria-current="true"] .st{background:rgba(255,255,255,.25);color:#fff}
+.main{padding:18px;display:grid;gap:16px}
+.mh h2{margin:0;font-size:1.35rem}
+.mh h2 span{font-family:var(--f-han);font-weight:500;color:var(--rose-dk);margin-left:6px}
+.guide{margin:4px 0 0;color:var(--muted);font-size:.9rem;max-width:66ch}
+.who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.who input{border:1px solid var(--rose-mid);border-radius:8px;padding:6px 10px;min-width:220px;background:#fff}
+.settings{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--bg);border:1px dashed var(--rose-mid);border-radius:12px;padding:10px 12px;font-size:.88rem}
+.lab{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:6px}
+.seg{display:inline-flex;border:1px solid var(--rose-mid);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:5px 11px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--rose);color:#fff}
+input[type=range]{accent-color:var(--rose);width:110px;vertical-align:middle}
+input[type=checkbox]{accent-color:var(--rose);width:16px;height:16px;vertical-align:-3px}
+.val{font-variant-numeric:tabular-nums;font-weight:700;margin-left:4px}
+.stage{border-radius:16px;background:linear-gradient(160deg,#fff 0%,var(--rose-soft) 100%);border:1px solid var(--line);padding:22px 18px;display:grid;justify-items:center;gap:12px;text-align:center;min-height:300px;align-content:center}
+.qno{font-weight:700;color:var(--rose-dk);letter-spacing:.04em}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bgc{stroke:var(--rose-mid);opacity:.45}
+.ring .fg{stroke:var(--rose);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.ring .in{position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;font-weight:800;font-variant-numeric:tabular-nums}
+.ring .in small{display:block;font-size:.72rem;font-weight:600;color:var(--muted);margin-top:-6px}
+.phase{font-weight:700;font-size:1.05rem;min-height:1.6em}
+.phase.listen{color:var(--rose-dk)} .phase.speak{color:var(--done)}
+.han{font-family:var(--f-han);font-size:1.25rem;line-height:1.7;max-width:62ch;text-align:left}
+.py{color:var(--green);font-size:.9rem;max-width:66ch;text-align:left}
+.han.hide{filter:blur(8px);user-select:none}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{border:1px solid var(--rose);background:var(--rose);color:#fff;font-weight:700;padding:10px 20px;border-radius:10px;cursor:pointer}
+.btn:hover{background:var(--rose-dk);border-color:var(--rose-dk)}
+.btn.ghost{background:var(--surface);color:var(--rose-dk)}
+.btn.ghost:hover{background:var(--rose-soft)}
+.note{font-size:.85rem;background:#fff7e8;border:1px solid #f3d6a2;color:#7a5418;border-radius:10px;padding:8px 12px}
+.tip{font-size:.85rem;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--muted)}
+.tip b{color:var(--rose-dk)} .tip .zh{font-family:var(--f-han);color:var(--ink)}
+.rv{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.rv h3{margin:0 0 4px;font-size:1.05rem}
+.rvbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--rose-soft);border-radius:10px;padding:8px 10px;margin:8px 0 10px}
+.rvbar .btn{padding:7px 14px}
+.rvst{font-size:.88rem;color:var(--ink);font-weight:600;flex:1 1 180px}
+.rvc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.rvc h4{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rvc .btn{padding:6px 12px;font-size:.9rem}
+.rvc .h{font-family:var(--f-han);font-size:1.12rem;line-height:1.8}
+.rvc .p{color:var(--green);font-size:.88rem}
+.rvc .v{color:var(--muted);font-size:.88rem;margin-top:4px}
+.rvc .lb{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--rose-dk);margin-top:8px}
+.rvc .m{font-family:var(--f-han);font-size:1.02rem;background:#fff7f8;border-left:3px solid var(--rose);padding:6px 10px;border-radius:6px;line-height:1.7}
+.rvc .cur{background:#fff1b8;border-radius:4px}
+.res h3{margin:0 0 10px;font-size:1.05rem}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+th{background:var(--rose-soft);font-weight:700}
+tbody tr:nth-child(odd){background:#fffafb}
+td.num{font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--muted);font-size:.8rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;color:#fff;background:var(--tag);border-radius:6px;padding:1px 7px;margin:5px 4px 0 0}
+.link{border:0;background:none;color:#3d5a9a;cursor:pointer;padding:0;font-size:.95rem}
+.link:hover{text-decoration:underline}
+.empty{color:var(--muted);font-size:.9rem;padding:14px;text-align:center}
+.side{padding:14px;display:grid;gap:14px}
+.clock{text-align:center;background:var(--rose-soft);border-radius:12px;padding:10px}
+.clock .t{font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--rose-dk)}
+.clock .l{font-size:.75rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid button{padding:14px 6px;border-radius:10px;border:1.5px solid var(--rose-mid);background:#fff;font-weight:700;cursor:pointer}
+.grid button.done{background:var(--done);border-color:var(--done);color:#fff}
+.grid button.cur{box-shadow:0 0 0 3px var(--rose)}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cnt{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.cnt b{display:block;font-size:1.4rem;font-variant-numeric:tabular-nums}
+.cnt span{font-size:.78rem;color:var(--muted)}
+.cnt.d b{color:var(--done)}
+.legend{display:flex;gap:12px;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1.5px solid var(--rose-mid);background:#fff}
+.legend i.o{background:var(--done);border-color:var(--done)}
+.hint{font-size:.78rem;color:var(--muted);margin:0}
+.modal{position:fixed;inset:0;background:rgba(59,36,40,.45);display:grid;place-items:center;padding:16px;z-index:20}
+.box{background:var(--surface);border-radius:16px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:18px}
+.box h3{margin:0 0 4px}
+.box .sub{color:var(--muted);font-size:.88rem;margin-bottom:12px}
+.box .x{float:right}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.q h4{margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.q .h{font-family:var(--f-han);font-size:1.1rem;line-height:1.7}
+.q .p{color:var(--green);font-size:.86rem}
+.q .v{color:var(--muted);font-size:.86rem;margin-top:4px}
+.q .lb{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--rose-dk);margin-top:10px}
+.q .m{font-family:var(--f-han);font-size:1.02rem;background:#fff7f8;border-left:3px solid var(--rose);padding:6px 10px;border-radius:6px;line-height:1.7}
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.kw{font-family:var(--f-han);border-radius:99px;padding:1px 10px;border:1px solid var(--line);background:#fff}
+.kw.ok{background:#e3f3ea;border-color:var(--green);color:var(--green)}
+.kw.no{background:var(--rose-soft);border-color:var(--rose);color:var(--rose-dk)}
+.said{font-size:.92rem;margin-top:4px;font-family:var(--f-han)}
+.sc{display:inline-block;font-weight:800;font-variant-numeric:tabular-nums;padding:1px 9px;border-radius:99px;font-size:.8rem;white-space:nowrap}
+.sc.g{background:#e3f3ea;color:var(--green);border:1px solid var(--green)}
+.sc.m{background:#fff4d6;color:#8a5a00;border:1px solid #d9a52b}
+.sc.b{background:var(--rose-soft);color:var(--rose-dk);border:1px solid var(--rose)}
+.box audio{width:100%;max-width:320px;height:34px;margin-top:6px}
+.dl{font-size:.8rem;color:#3d5a9a;margin-left:6px}
+.rec{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#d0233a;font-size:.9rem}
+.rec::before{content:"";width:10px;height:10px;border-radius:50%;background:#d0233a;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.last{font-size:.92rem;min-height:1.4em;color:var(--muted)}
+.mic{font-size:.85rem;color:var(--muted)}
+.mic b.on{color:var(--green)} .mic b.off{color:#d0233a}
+@media (max-width:980px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .left .tests{display:flex;overflow-x:auto;gap:6px;max-height:none}
+  .left .tests li{flex:0 0 auto}
+  .left .tests button{flex-direction:column;align-items:flex-start;gap:2px}
+  .side{grid-template-columns:1fr 1fr;align-items:start}
+  .side .grid{grid-column:1/-1}
+}
+@media (max-width:520px){
+  .side{grid-template-columns:1fr}
+  .ring{width:112px;height:112px}
+  .main{padding:14px}
+  .who input{min-width:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<header class="top">
+  <div class="logo">KH</div>
+  <h1>HSKK 4 · Nghe và kể lại<small>听后复述 · Phần 1 · 30 đề × 2 câu · giọng phổ thông Trung Quốc đại lục · KH CHINESE</small></h1>
+</header>
+
+<div class="app">
+  <aside class="panel left" aria-label="Danh sách đề">
+    <div class="ph">Danh sách đề</div>
+    <ul class="tests" id="tests"></ul>
+  </aside>
+
+  <main class="panel main">
+    <div class="mh">
+      <h2 id="title">Đề 1<span>听后复述</span></h2>
+      <p class="guide">Nghe một đoạn ngắn → có tiếng <b>bíp</b> → em <b>kể lại nội dung chính</b> trong <b id="gTxt">40</b> giây (không cần nhắc từng chữ). Máy ghi âm và chấm xem em nói được bao nhiêu <b>ý chính</b>. Mỗi đề có 2 câu như đề thi thật.</p>
+    </div>
+    <div class="who"><span class="lab">👤 Họ và tên học sinh</span><input id="stu" placeholder="Nhập họ tên trước khi làm bài" autocomplete="name"></div>
+
+    <div class="settings">
+      <span><span class="lab">Nguồn giọng</span><select id="srcSel" style="border:1px solid var(--rose-mid);border-radius:8px;padding:4px 6px;background:#fff"><option value="file">Giọng Google AI (chuẩn)</option><option value="tts">Giọng của trình duyệt</option></select></span>
+      <span><span class="lab">Giọng máy</span><span class="seg"><button id="gF" aria-pressed="true">Nữ</button><button id="gM" aria-pressed="false">Nam</button><button id="gA" aria-pressed="false">Xen kẽ</button></span></span>
+      <span><span class="lab">Tốc độ</span><input type="range" id="rate" min="0.6" max="1.2" step="0.05" value="0.9"><span class="val" id="rateV">0.90×</span></span>
+      <span><span class="lab">Kể lại</span><input type="range" id="gap" min="20" max="60" step="5" value="40"><span class="val" id="gapV">40 giây</span></span>
+      <label><input type="checkbox" id="twice"> Nghe 2 lần</label>
+      <label><input type="checkbox" id="showHan"> Hiện chữ khi làm</label>
+      <label><input type="checkbox" id="useMic" checked> 🎤 Chấm điểm & ghi âm</label>
+    </div>
+
+    <section class="stage" aria-live="polite">
+      <div class="qno" id="qno">2 câu · khoảng 3 phút</div>
+      <div class="ring"><svg viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="52"/><circle class="fg" id="arc" cx="60" cy="60" r="52"/></svg><div class="in"><div><span id="big">40</span><small id="bigL">giây / câu</small></div></div></div>
+      <div class="phase" id="phase">Bấm “Bắt đầu làm bài” khi em đã sẵn sàng</div>
+      <div class="han hide" id="han"></div>
+      <div class="py" id="py" hidden></div>
+      <div class="last" id="last"></div>
+      <div class="ctrl">
+        <button class="btn" id="start">▶ Bắt đầu làm bài</button>
+        <button class="btn ghost" id="stop" hidden>■ Dừng và nộp bài</button>
+      </div>
+    </section>
+    <div class="tip"><b>Mẹo kể lại:</b> mở đầu <span class="zh">这段话说的是……</span> → kể theo thứ tự <span class="zh">一开始……后来……最后……</span> → giữ tên người, con số, địa điểm → kết <span class="zh">所以……</span></div>
+    <div class="note" id="note" hidden></div>
+    <div class="note" id="micNote" hidden></div>
+
+    <section class="rv" id="rv">
+      <h3>🔁 Nghe lại · ôn tập</h3>
+      <div id="rvBody"></div>
+    </section>
+
+    <section class="res">
+      <h3>Kết quả làm bài của bạn:</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Học sinh</th><th>Ngày làm</th><th>Kết quả</th><th>Thời gian làm bài</th><th></th></tr></thead>
+        <tbody id="hist"></tbody>
+      </table></div>
+    </section>
+  </main>
+
+  <aside class="panel" aria-label="Tiến độ">
+    <div class="ph">Tiến độ bài làm</div>
+    <div class="side">
+      <div class="clock"><div class="l">Thời gian</div><div class="t" id="clock">00:00</div></div>
+      <div class="counts">
+        <div class="cnt d"><b id="nDone">0</b><span>Đã làm</span></div>
+        <div class="cnt"><b id="nTodo">2</b><span>Chưa làm</span></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="legend"><span><i class="o"></i>Đã làm</span><span><i></i>Chưa làm</span></div>
+      <div class="mic" id="micSt"></div>
+      <p class="hint">Khi không làm bài, bấm vào câu để nghe lại đoạn đó (có hiện chữ).</p>
+    </div>
+  </aside>
+</div>
+
+<div class="modal" id="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mT">
+  <button class="btn ghost x" id="mClose">Đóng</button>
+  <h3 id="mT">Chi tiết</h3><div class="sub" id="mSub"></div><div id="mList"></div>
+</div></div>
+
+<script>
+const T=[[{"z": "小王第一次去北京，下了飞机就迷路了。他问了好几个人，大家都很忙。后来一位老奶奶不但给他指了路，还送他到了地铁站。小王觉得北京人真热情。", "p": "Xiǎo Wáng dìyīcì qù Běijīng, xià le fēijī jiù mílù le. Tā wèn le hǎojǐgè rén, dàjiā dōu hěn máng. Hòulái yíwèi lǎonǎinai búdàn gěi tā zhǐ le lù, hái sòng tā dào le dìtiězhàn. Xiǎo Wáng juéde Běijīng rén zhēn rèqíng.", "v": "Tiểu Vương lần đầu đến Bắc Kinh, vừa xuống máy bay đã lạc đường. Cậu hỏi mấy người nhưng ai cũng bận. Sau đó một bà cụ không những chỉ đường mà còn đưa cậu đến ga tàu điện ngầm. Tiểu Vương thấy người Bắc Kinh thật nhiệt tình.", "k": ["小王", "北京", "迷路", "老奶奶", "地铁站", "热情"], "m": "这段话说的是小王第一次去北京的事。他下了飞机就迷路了，问了好几个人，大家都很忙。后来一位老奶奶不但给他指了路，还把他送到了地铁站。所以小王觉得北京人很热情。", "a": "audio/de01_c1.mp3", "g": "F", "am": "audio/de01_c1_mau.mp3"}, {"z": "我家楼下新开了一家面包店。店里的面包又便宜又好吃，每天早上都有很多人排队。老板说，他的面包都是当天做的，卖不完的晚上就送给附近的老人。", "p": "Wǒjiā lóuxià xīnkāi le yìjiā miànbāodiàn. Diànlǐ de miànbāo yòu piányi yòu hǎochī, měitiān zǎoshàng dōu yǒu hěnduō rén páiduì. Lǎobǎn shuō, tā de miànbāo dōu shì dàngtiān zuò de, mài bù wán de wǎnshàng jiù sònggěi fùjìn de lǎorén.", "v": "Dưới nhà tôi mới mở một tiệm bánh mì. Bánh ở đây vừa rẻ vừa ngon, sáng nào cũng có nhiều người xếp hàng. Ông chủ nói bánh đều làm trong ngày, bán không hết thì buổi tối đem tặng người già gần đó.", "k": ["面包店", "便宜", "好吃", "排队", "当天", "老人"], "m": "这段话主要讲了我家楼下的一家面包店。那里的面包又便宜又好吃，每天早上都有很多人排队。老板的面包都是当天做的，晚上卖不完就送给附近的老人。", "a": "audio/de01_c2.mp3", "g": "M", "am": "audio/de01_c2_mau.mp3"}], [{"z": "很多人觉得早上锻炼最好，其实不一定。如果晚上睡得太晚，早上又起得很早去跑步，身体反而会更累。专家认为，选择适合自己的时间锻炼才是最重要的。", "p": "Hěnduō rén juéde zǎoshàng duànliàn zuìhǎo, qíshí bù yídìng. Rúguǒ wǎnshàng shuìde tàiwǎn, zǎoshàng yòu qǐ de hěnzǎo qù pǎobù, shēntǐ fǎn'ér huì gènglèi. Zhuānjiā rènwéi, xuǎnzé shìhé zìjǐ de shíjiān duànliàn cái shì zuì zhòngyào de.", "v": "Nhiều người cho rằng tập thể dục buổi sáng là tốt nhất, thật ra chưa chắc. Nếu tối ngủ quá muộn mà sáng lại dậy sớm đi chạy thì cơ thể càng mệt hơn. Chuyên gia cho rằng chọn thời gian phù hợp với mình để tập mới là quan trọng nhất.", "k": ["早上", "锻炼", "不一定", "睡得太晚", "累", "适合自己"], "m": "这段话说的是锻炼的时间。很多人觉得早上锻炼最好，但其实不一定。如果晚上睡得太晚，早上又起来跑步，身体会更累。所以专家认为，选择适合自己的时间最重要。", "a": "audio/de02_c1.mp3", "g": "F", "am": "audio/de02_c1_mau.mp3"}, {"z": "李老师教了三十年书，明年就要退休了。昨天是她的生日，以前的学生从各地赶回来看她。大家一起唱歌、拍照，李老师感动得流下了眼泪。", "p": "Lǐlǎoshī jiào le sānshínián shū, míngnián jiùyào tuìxiū le. Zuótiān shì tā de shēngrì, yǐqián de xuéshēng cóng gèdì gǎnhuí láikàn tā. Dàjiā yìqǐ chànggē, pāizhào, lǐlǎoshī gǎndòng de liúxià le yǎnlèi.", "v": "Cô Lý dạy học ba mươi năm, sang năm sẽ nghỉ hưu. Hôm qua là sinh nhật cô, các học trò cũ từ khắp nơi trở về thăm cô. Mọi người cùng hát, chụp ảnh, cô Lý cảm động rơi nước mắt.", "k": ["李老师", "三十年", "退休", "生日", "学生", "感动"], "m": "这段话讲的是李老师的故事。李老师教了三十年书，明年就要退休了。昨天是她的生日，以前的学生都回来看她，大家一起唱歌、拍照，李老师非常感动。", "a": "audio/de02_c2.mp3", "g": "M", "am": "audio/de02_c2_mau.mp3"}], [{"z": "现在很多年轻人喜欢在网上买东西，因为又方便又便宜。但是网上的衣服常常和照片不一样，买回来以后不合适。所以我买衣服的时候还是喜欢去商店，自己试一试再买。", "p": "Xiànzài hěnduō niánqīngrén xǐhuān zài wǎngshàng mǎi dōngxi, yīnwèi yòu fāngbiàn yòu piányi. Dànshì wǎngshàng de yīfu chángcháng hé zhàopiān bù yíyàng, mǎihuílái yǐhòu bù héshì. Suǒyǐ wǒ mǎi yīfu de shíhou háishì xǐhuān qù shāngdiàn, zìjǐ shìyishì zài mǎi.", "v": "Bây giờ nhiều người trẻ thích mua đồ trên mạng vì vừa tiện vừa rẻ. Nhưng quần áo trên mạng thường khác với ảnh, mua về không vừa. Vì vậy khi mua quần áo tôi vẫn thích ra cửa hàng, tự thử rồi mới mua.", "k": ["网上", "方便", "便宜", "照片不一样", "不合适", "试/商店"], "m": "这段话说的是网上买东西的问题。很多年轻人喜欢在网上买东西，因为方便又便宜。但是网上的衣服常常跟照片不一样，买回来不合适。所以说话人买衣服还是喜欢去商店，试一试再买。", "a": "audio/de03_c1.mp3", "g": "F", "am": "audio/de03_c1_mau.mp3"}, {"z": "上个周末，我和朋友去爬山。早上出发的时候天气还很好，可是爬到一半突然下起了大雨。我们只好在一个小亭子里等了一个多小时。雨停以后，山上的风景比平时更美了。", "p": "Shàng gè zhōumò, wǒ hé péngyou qù páshān. Zǎoshàng chūfā de shíhou tiānqì hái hěn hǎo, kěshì pá dào yíbàn tūrán xiàqǐ le dàyǔ. Wǒmen zhǐhǎo zài yígè xiǎo tíngzi lǐ děng le yígèduō xiǎoshí. Yǔtíng yǐhòu, shānshàng de fēngjǐng bǐ píngshí gèngměi le.", "v": "Cuối tuần trước tôi và bạn đi leo núi. Sáng xuất phát trời còn đẹp, nhưng leo được nửa đường thì bỗng mưa to. Chúng tôi đành đợi trong một cái chòi nhỏ hơn một tiếng. Mưa tạnh, cảnh trên núi còn đẹp hơn mọi khi.", "k": ["周末", "爬山", "雨", "亭子", "一个多小时", "风景"], "m": "这段话说的是上个周末我和朋友去爬山的事。出发时天气很好，但是爬到一半突然下大雨，我们只好在亭子里等了一个多小时。雨停以后，山上的风景更美了。", "a": "audio/de03_c2.mp3", "g": "M", "am": "audio/de03_c2_mau.mp3"}], [{"z": "小张的手机坏了，他拿到店里去修。师傅检查以后说，修好要三百块，买一个新的也只要八百块。小张想了想，觉得这个手机已经用了五年，就决定买一个新的。", "p": "Xiǎo Zhāng de shǒujī huài le, tā nádào diànlǐ qù xiū. Shīfu jiǎnchá yǐhòu shuō, xiūhǎo yào sānbǎikuài, mǎi yígè xīn de yě zhǐyào bābǎikuài. Xiǎo Zhāng xiǎng le xiǎng, juéde zhège shǒujī yǐjīng yòng le wǔnián, jiù juédìng mǎi yígè xīn de.", "v": "Điện thoại của Tiểu Trương bị hỏng, cậu mang ra tiệm sửa. Thợ kiểm tra xong nói sửa mất ba trăm tệ, mua cái mới cũng chỉ tám trăm. Tiểu Trương nghĩ điện thoại đã dùng năm năm nên quyết định mua cái mới.", "k": ["小张", "手机坏了", "修", "三百", "八百", "五年", "新的"], "m": "这段话说的是小张的手机坏了。他去店里修，师傅说修好要三百块，买新的只要八百块。小张觉得手机已经用了五年，所以决定买一个新的。", "a": "audio/de04_c1.mp3", "g": "F", "am": "audio/de04_c1_mau.mp3"}, {"z": "学一门外语，最重要的不是背多少生词，而是多用。我的同学每天和中国朋友聊天，虽然他的语法不太好，但是口语进步得特别快。", "p": "Xué yìmén wàiyǔ, zuì zhòngyào de búshì bèi duōshǎo shēngcí, érshì duōyòng. Wǒ de tóngxué měitiān hé Zhōngguó péngyou liáotiān, suīrán tā de yǔfǎ bútàihǎo, dànshì kǒuyǔ jìnbù de tèbié kuài.", "v": "Học một ngoại ngữ, quan trọng nhất không phải học thuộc bao nhiêu từ mà là dùng nhiều. Bạn cùng lớp tôi ngày nào cũng trò chuyện với bạn Trung Quốc, tuy ngữ pháp chưa tốt nhưng khẩu ngữ tiến bộ rất nhanh.", "k": ["外语", "生词", "多用", "中国朋友", "聊天", "口语", "进步"], "m": "这段话主要讲学外语的方法。学外语最重要的不是背生词，而是多用。说话人的同学每天和中国朋友聊天，虽然语法不太好，但是口语进步得很快。", "a": "audio/de04_c2.mp3", "g": "M", "am": "audio/de04_c2_mau.mp3"}], [{"z": "妈妈每天晚上都要散步半个小时。她说，饭后散散步，不但对身体好，还能和邻居聊聊天。现在，小区里很多老人都跟她一起散步。", "p": "Māma měitiānwǎnshàng dōu yào sànbù bàngè xiǎoshí. Tā shuō, fànhòu sànsànbù, búdàn duì shēntǐ hǎo, hái néng hé línjū liáoliáotiān. Xiànzài, xiǎoqū lǐ hěnduō lǎorén dōu gēn tā yìqǐ sànbù.", "v": "Tối nào mẹ cũng đi dạo nửa tiếng. Mẹ nói sau bữa cơm đi dạo không chỉ tốt cho sức khỏe mà còn được trò chuyện với hàng xóm. Bây giờ nhiều người già trong khu cũng đi dạo cùng mẹ.", "k": ["妈妈", "散步", "半个小时", "对身体好", "邻居", "老人"], "m": "这段话说的是妈妈散步的习惯。她每天晚上散步半个小时，她觉得饭后散步不但对身体好，还能跟邻居聊天。现在小区里很多老人都和她一起散步。", "a": "audio/de05_c1.mp3", "g": "F", "am": "audio/de05_c1_mau.mp3"}, {"z": "小林在公司工作很努力，可是总是最后一个下班。经理发现，他不是工作多，而是不会安排时间。后来，经理教他每天早上先写好计划，小林现在能按时下班了。", "p": "Xiǎo Lín zài gōngsī gōngzuò hěn nǔlì, kěshì zǒngshì zuìhòu yígè xiàbān. Jīnglǐ fāxiàn, tā búshì gōngzuò duō, érshì búhuì ānpái shíjiān. Hòulái, jīnglǐ jiàotā měitiān zǎoshàng xiānxiě hǎo jìhuà, Xiǎo Lín xiànzài néng ànshí xiàbān le.", "v": "Tiểu Lâm làm việc ở công ty rất chăm chỉ nhưng luôn về muộn nhất. Giám đốc phát hiện không phải vì nhiều việc mà vì cậu không biết sắp xếp thời gian. Sau đó giám đốc dạy cậu mỗi sáng viết kế hoạch trước, giờ Tiểu Lâm đã tan làm đúng giờ.", "k": ["小林", "最后一个下班", "不会安排时间", "经理", "计划", "按时"], "m": "这段话说的是小林的故事。小林工作很努力，可是总是最后一个下班。经理发现他不会安排时间，就教他每天早上先写计划。现在小林能按时下班了。", "a": "audio/de05_c2.mp3", "g": "M", "am": "audio/de05_c2_mau.mp3"}], [{"z": "我们学校的图书馆周末也开门。每到考试前，图书馆里总是坐满了人。为了让大家有地方学习，学校决定从下个月开始，图书馆晚上开到十一点。", "p": "Wǒmen xuéxiào de túshūguǎn zhōumò yě kāimén. Měidào kǎoshì qián, túshūguǎn lǐ zǒngshì zuòmǎn le rén. Wèile ràng dàjiā yǒu dìfang xuéxí, xuéxiào juédìng cóng xiàgèyuè kāishǐ, túshūguǎn wǎnshàng kāi dào shíyìdiǎn.", "v": "Thư viện trường tôi cuối tuần cũng mở cửa. Mỗi khi sắp thi, thư viện luôn kín chỗ. Để mọi người có chỗ học, trường quyết định từ tháng sau thư viện mở đến mười một giờ đêm.", "k": ["图书馆", "周末", "考试", "坐满", "下个月", "十一点"], "m": "这段话讲的是学校图书馆。图书馆周末也开门，考试前总是坐满了人。为了让大家有地方学习，学校决定从下个月开始，图书馆晚上开到十一点。", "a": "audio/de06_c1.mp3", "g": "F", "am": "audio/de06_c1_mau.mp3"}, {"z": "很多人习惯一边吃饭一边看手机。医生说，这样吃饭容易吃得太多，也不好消化。吃饭的时候最好放下手机，慢慢吃，好好享受食物的味道。", "p": "Hěnduō rén xíguàn yìbiān chīfàn yìbiān kàn shǒujī. Yīshēng shuō, zhèyàng chīfàn róngyì chī de tài duō, yě bùhǎo xiāohuà. Chīfàn de shíhou zuìhǎo fàngxià shǒujī, mànmàn chī, hǎohǎo xiǎngshòu shíwù de wèidào.", "v": "Nhiều người quen vừa ăn vừa xem điện thoại. Bác sĩ nói ăn như vậy dễ ăn quá nhiều, lại khó tiêu. Khi ăn tốt nhất nên bỏ điện thoại xuống, ăn chậm, thưởng thức hương vị món ăn.", "k": ["吃饭", "看手机", "医生", "吃得太多", "消化", "放下手机"], "m": "这段话说的是吃饭看手机的问题。很多人习惯一边吃饭一边看手机，医生说这样容易吃得太多，也不好消化。所以吃饭时最好放下手机，慢慢吃。", "a": "audio/de06_c2.mp3", "g": "M", "am": "audio/de06_c2_mau.mp3"}], [{"z": "去年夏天，我去云南旅游。那里的天气不冷也不热，风景非常漂亮。我最喜欢的是当地的米线，又便宜又好吃。我打算明年再去一次。", "p": "Qùnián xiàtiān, wǒ qù Yúnnánlǚyóu. Nàlǐ de tiānqì bùlěng yě bú rè, fēngjǐng fēicháng piàoliang. Wǒ zuì xǐhuān de shì dāngdì de mǐxiàn, yòu piányi yòu hǎochī. Wǒ dǎsuàn míngnián zài qù yícì.", "v": "Mùa hè năm ngoái tôi đi du lịch Vân Nam. Thời tiết ở đó không nóng không lạnh, phong cảnh rất đẹp. Tôi thích nhất bún gạo địa phương, vừa rẻ vừa ngon. Tôi định sang năm lại đi một lần nữa.", "k": ["去年夏天", "云南", "天气", "风景", "米线", "明年"], "m": "这段话说的是我去年夏天去云南旅游的事。那里天气不冷不热，风景很漂亮。我最喜欢当地的米线，又便宜又好吃，所以我打算明年再去一次。", "a": "audio/de07_c1.mp3", "g": "F", "am": "audio/de07_c1_mau.mp3"}, {"z": "小刘的女儿今年六岁，特别喜欢画画。每次出去玩，她都要带上本子和笔，把看到的东西画下来。小刘觉得，孩子喜欢什么，父母就应该支持什么。", "p": "Xiǎo Liú de nǚ'ér jīnnián liùsuì, tèbié xǐhuān huàhuà. Měicì chūqùwán, tā dōu yào dàishàng běnzi hé bǐ, bǎ kàndào de dōngxi huà xiàlái. Xiǎo Liú juéde, háizi xǐhuān shénme, fùmǔ jiù yīnggāi zhīchí shénme.", "v": "Con gái Tiểu Lưu năm nay sáu tuổi, rất thích vẽ. Mỗi lần đi chơi, bé đều mang theo vở và bút để vẽ lại những gì nhìn thấy. Tiểu Lưu cho rằng con thích gì thì bố mẹ nên ủng hộ cái đó.", "k": ["女儿", "六岁", "画画", "本子", "父母", "支持"], "m": "这段话讲的是小刘的女儿。她今年六岁，特别喜欢画画，每次出去玩都带上本子和笔，把看到的东西画下来。小刘认为孩子喜欢什么，父母就应该支持什么。", "a": "audio/de07_c2.mp3", "g": "M", "am": "audio/de07_c2_mau.mp3"}], [{"z": "我以前每天开车上班，路上常常堵车，要一个多小时。后来公司附近开通了地铁，我就改坐地铁了。现在只要四十分钟，还能在车上看看书。", "p": "Wǒ yǐqián měitiān kāichē shàngbān, lùshàng chángcháng dǔchē, yào yígèduō xiǎoshí. Hòulái gōngsī fùjìn kāitōng le dìtiě, wǒ jiù gǎi zuòdìtiě le. Xiànzài zhǐyào sìshífēnzhōng, hái néng zài chēshàng kànkànshū.", "v": "Trước đây ngày nào tôi cũng lái xe đi làm, đường thường tắc, mất hơn một tiếng. Sau đó gần công ty mở tàu điện ngầm, tôi chuyển sang đi tàu. Bây giờ chỉ mất bốn mươi phút, còn đọc được sách trên tàu.", "k": ["开车", "堵车", "一个多小时", "地铁", "四十分钟", "看书"], "m": "这段话说的是我上班交通方式的变化。以前我开车上班，常常堵车，要一个多小时。后来公司附近开通了地铁，我就改坐地铁，现在只要四十分钟，还能在车上看书。", "a": "audio/de08_c1.mp3", "g": "F", "am": "audio/de08_c1_mau.mp3"}, {"z": "周末超市打折，很多东西都是半价。妈妈一下子买了很多水果和牛奶。可是回家以后才发现，有的牛奶第二天就过期了。妈妈说，以后买打折的东西一定要先看日期。", "p": "Zhōumò chāoshì dǎzhé, hěnduō dōngxi dōu shì bànjià. Māma yíxiàzi mǎi le hěnduō shuǐguǒ hé niúnǎi. Kěshì huíjiā yǐhòu cái fāxiàn, yǒu de niúnǎi dìèrtiān jiù guòqī le. Māma shuō, yǐhòu mǎi dǎzhé de dōngxi yídìng yào xiān kàn rìqī.", "v": "Cuối tuần siêu thị giảm giá, nhiều thứ chỉ còn nửa giá. Mẹ mua một lúc rất nhiều hoa quả và sữa. Nhưng về nhà mới phát hiện có hộp sữa hôm sau đã hết hạn. Mẹ nói sau này mua đồ giảm giá nhất định phải xem ngày trước.", "k": ["超市", "打折", "半价", "牛奶", "过期", "日期"], "m": "这段话说的是妈妈在超市买打折东西的事。周末超市打折，很多东西半价，妈妈买了很多水果和牛奶。回家后发现有的牛奶第二天就过期了，所以妈妈说以后买打折的东西要先看日期。", "a": "audio/de08_c2.mp3", "g": "M", "am": "audio/de08_c2_mau.mp3"}], [{"z": "小陈刚来公司的时候，一句话也不敢说。同事们发现以后，经常主动找他聊天，还请他一起吃午饭。一个月以后，小陈不但习惯了新工作，还交了很多朋友。", "p": "Xiǎo chéngāng lái gōngsī de shíhou, yíjù huà yě bùgǎn shuō. Tóngshì men fāxiàn yǐhòu, jīngcháng zhǔdòng zhǎo tā liáotiān, hái qǐng tā yìqǐ chī wǔfàn. Yígèyuè yǐhòu, Xiǎo Chén búdàn xíguàn le xīn gōngzuò, háijiāo le hěnduō péngyou.", "v": "Lúc Tiểu Trần mới đến công ty, một câu cũng không dám nói. Đồng nghiệp phát hiện ra liền thường chủ động bắt chuyện, còn mời cậu ăn trưa cùng. Một tháng sau, Tiểu Trần không chỉ quen với công việc mới mà còn có thêm nhiều bạn.", "k": ["小陈", "不敢说", "同事", "聊天", "午饭", "一个月", "朋友"], "m": "这段话讲的是小陈刚到公司的事。他刚来的时候不敢说话，同事们就主动找他聊天，请他一起吃午饭。一个月以后，小陈习惯了新工作，还交了很多朋友。", "a": "audio/de09_c1.mp3", "g": "F", "am": "audio/de09_c1_mau.mp3"}, {"z": "有的人觉得睡得越多越好，其实不是这样。成年人每天睡七到八个小时就够了。睡得太多，人反而会觉得没有精神，头也会疼。", "p": "Yǒu de rén juéde shuìde yuèduōyuèhǎo, qíshí búshì zhèyàng. Chéngniánrén měitiān shuìqīdào bāgè xiǎoshí jiùgòu le. Shuìde tàiduō, rén fǎn'ér huì juéde méiyǒu jīngshén, tóu yě huì téng.", "v": "Có người cho rằng ngủ càng nhiều càng tốt, thật ra không phải vậy. Người trưởng thành mỗi ngày ngủ bảy đến tám tiếng là đủ. Ngủ quá nhiều, người ta lại thấy uể oải, còn đau đầu.", "k": ["睡得越多越好", "成年人", "七到八个小时", "没有精神", "头疼/头"], "m": "这段话说的是睡觉的时间。有人觉得睡得越多越好，其实不对。成年人每天睡七到八个小时就够了，睡得太多反而没有精神，还会头疼。", "a": "audio/de09_c2.mp3", "g": "M", "am": "audio/de09_c2_mau.mp3"}], [{"z": "我爷爷今年八十岁了，身体还很好。他每天早上去公园打太极拳，下午在家养花、看报纸。他说，心情好、多运动，就是健康的秘密。", "p": "Wǒ yéye jīnnián bāshísuì le, shēntǐ hái hěn hǎo. Tā měitiān zǎoshàng qù gōngyuán dǎ tàijíquán, xiàwǔ zài jiāyǎng huā, kàn bàozhǐ. Tā shuō, xīnqíng hǎo, duō yùndòng, jiùshì jiànkāng de mìmì.", "v": "Ông tôi năm nay tám mươi tuổi mà vẫn khỏe. Sáng nào ông cũng ra công viên tập thái cực quyền, chiều ở nhà trồng hoa, đọc báo. Ông nói tâm trạng vui vẻ, vận động nhiều chính là bí quyết của sức khỏe.", "k": ["爷爷", "八十岁", "太极拳", "养花", "心情好", "运动"], "m": "这段话讲的是我爷爷。他八十岁了，身体还很好，每天早上去公园打太极拳，下午养花、看报纸。他觉得心情好、多运动就是健康的秘密。", "a": "audio/de10_c1.mp3", "g": "F", "am": "audio/de10_c1_mau.mp3"}, {"z": "小美想学游泳，可是她很怕水。教练没有马上让她下水，而是先让她在水边坐着，慢慢习惯。两个星期以后，小美不但不怕水了，还能自己游二十米。", "p": "Xiǎoměixiǎngxué yóuyǒng, kěshì tā hěn pàshuǐ. Jiàoliàn méiyǒu mǎshàng ràng tā xiàshuǐ, érshì xiān ràng tā zài shuǐbiān zuò zhe, mànmàn xíguàn. Liǎnggè xīngqī yǐhòu, Xiǎo Měi búdàn búpà shuǐ le, hái néng zìjǐ yóu èrshímǐ.", "v": "Tiểu Mỹ muốn học bơi nhưng rất sợ nước. Huấn luyện viên không bắt cô xuống nước ngay mà cho cô ngồi bên mép nước làm quen dần. Hai tuần sau, Tiểu Mỹ không những hết sợ nước mà còn tự bơi được hai mươi mét.", "k": ["小美", "游泳", "怕水", "教练", "两个星期", "二十米"], "m": "这段话说的是小美学游泳的事。她很怕水，教练没有马上让她下水，而是先让她慢慢习惯。两个星期以后，小美不怕水了，还能自己游二十米。", "a": "audio/de10_c2.mp3", "g": "M", "am": "audio/de10_c2_mau.mp3"}], [{"z": "现在很多饭店都可以扫码点菜。客人不用等服务员，自己用手机就能点，又快又方便。不过，有些老人不会用手机，所以饭店里最好还是留一份纸的菜单。", "p": "Xiànzài hěnduō fàndiàn dōu kěyǐ sǎomǎ diǎncài. Kèrén búyòng děng fúwùyuán, zìjǐ yòng shǒujī jiù néngdiǎn, yòu kuài yòu fāngbiàn. Búguò, yǒuxiē lǎorén búhuì yòng shǒujī, suǒyǐ fàndiàn lǐ zuìhǎo háishì liú yífèn zhǐ de càidān.", "v": "Bây giờ nhiều nhà hàng có thể quét mã gọi món. Khách không cần đợi nhân viên, tự dùng điện thoại là gọi được, vừa nhanh vừa tiện. Tuy nhiên, có người già không biết dùng điện thoại, nên nhà hàng tốt nhất vẫn để một tờ thực đơn giấy.", "k": ["饭店", "扫码点菜", "手机", "方便", "老人", "纸的菜单"], "m": "这段话说的是饭店扫码点菜。客人用手机就能点菜，又快又方便。但是有些老人不会用手机，所以饭店最好还是留一份纸的菜单。", "a": "audio/de11_c1.mp3", "g": "F", "am": "audio/de11_c1_mau.mp3"}, {"z": "我的邻居养了一只小狗。每天下午五点，小狗都会准时坐在门口，等主人下班回家。邻居说，不管工作多累，一看到它，心情就好了。", "p": "Wǒ de línjū yǎng le yìzhī xiǎogǒu. Měitiān xiàwǔ wǔdiǎn, xiǎogǒu dōu huì zhǔnshí zuòzài ménkǒu, děng zhǔrén xiàbān huíjiā. Línjū shuō, bùguǎn gōngzuò duōlèi, yí kàndào tā, xīnqíng jiù hǎo le.", "v": "Hàng xóm tôi nuôi một chú chó nhỏ. Năm giờ chiều nào chú cũng ngồi trước cửa đúng giờ chờ chủ tan làm về. Người hàng xóm nói dù làm việc mệt đến đâu, cứ nhìn thấy nó là tâm trạng tốt lên.", "k": ["邻居", "小狗", "五点", "门口", "下班", "心情"], "m": "这段话讲的是邻居的小狗。每天下午五点，小狗都准时坐在门口等主人下班。邻居说不管工作多累，一看到小狗心情就好了。", "a": "audio/de11_c2.mp3", "g": "M", "am": "audio/de11_c2_mau.mp3"}], [{"z": "上个月，我们公司组织大家去海边。白天我们一起游泳、打排球，晚上在沙滩上烧烤。这次活动以后，同事之间的关系比以前更好了。", "p": "Shànggèyuè, wǒmen gōngsī zǔzhī dàjiā qù hǎibiān. Báitiān wǒmen yìqǐ yóuyǒng, dǎ páiqiú, wǎnshàng zài shātān shàng shāokǎo. Zhècì huódòng yǐhòu, tóngshì zhījiān de guānxì bǐ yǐqián gènghǎo le.", "v": "Tháng trước công ty chúng tôi tổ chức cho mọi người đi biển. Ban ngày cùng bơi, chơi bóng chuyền, buổi tối nướng thịt trên bãi cát. Sau chuyến đi, quan hệ giữa các đồng nghiệp tốt hơn trước.", "k": ["公司", "海边", "游泳", "排球", "烧烤", "关系"], "m": "这段话说的是公司组织去海边的活动。我们白天一起游泳、打排球，晚上在沙滩上烧烤。这次活动以后，同事之间的关系更好了。", "a": "audio/de12_c1.mp3", "g": "F", "am": "audio/de12_c1_mau.mp3"}, {"z": "很多学生考试前喜欢开夜车。其实，考前一天晚上早点睡觉更重要。只有休息好了，考试的时候头脑才会清楚，才能考出好成绩。", "p": "Hěnduō xuéshēng kǎoshì qián xǐhuān kāiyèchē. Qíshí, kǎo qiányìtiān wǎnshàng zǎodiǎn shuìjiào gèng zhòngyào. Zhǐyǒu xiūxi hǎo le, kǎoshì de shíhou tóunǎo cái huì qīngchu, cáinéng kǎochū hǎo chéngjì.", "v": "Nhiều học sinh trước kỳ thi thích thức đêm học. Thật ra tối hôm trước ngủ sớm mới quan trọng hơn. Chỉ khi nghỉ ngơi tốt thì lúc thi đầu óc mới tỉnh táo, mới thi được điểm cao.", "k": ["考试", "开夜车", "早点睡觉", "休息好", "清楚", "好成绩"], "m": "这段话说的是考试前的休息。很多学生考前喜欢开夜车，其实考前一天早点睡觉更重要。只有休息好了，考试时头脑才清楚，才能考出好成绩。", "a": "audio/de12_c2.mp3", "g": "M", "am": "audio/de12_c2_mau.mp3"}], [{"z": "小赵很喜欢做饭。周末他常常请朋友来家里吃饭，每次都做五六个菜。朋友们都说他做的菜比饭店的还好吃，劝他自己开一家饭店。", "p": "Xiǎo Zhào hěn xǐhuān zuòfàn. Zhōumò tā chángcháng qǐng péngyou lái jiālǐ chīfàn, měicì dōu zuò wǔliùgè cài. Péngyou men dōu shuō tā zuò de cài bǐ fàndiàn de hái hǎochī, quàn tā zìjǐ kāi yìjiā fàndiàn.", "v": "Tiểu Triệu rất thích nấu ăn. Cuối tuần cậu hay mời bạn đến nhà ăn cơm, lần nào cũng nấu năm sáu món. Bạn bè đều nói món cậu nấu còn ngon hơn nhà hàng, khuyên cậu tự mở một quán.", "k": ["小赵", "做饭", "周末", "朋友", "五六个菜", "饭店"], "m": "这段话讲的是小赵。他很喜欢做饭，周末常请朋友来家里吃饭，每次做五六个菜。朋友们说他做的菜比饭店的还好吃，劝他自己开一家饭店。", "a": "audio/de13_c1.mp3", "g": "F", "am": "audio/de13_c1_mau.mp3"}, {"z": "这个城市的公园都是免费的。每到周末，很多家长会带孩子来放风筝、骑自行车。公园里还有专门给老人锻炼的地方，大家都很喜欢。", "p": "Zhège chéngshì de gōngyuán dōu shì miǎnfèi de. Měidào zhōumò, hěnduō jiāzhǎnghuì dài háizi lái fàngfēngzhēng, qí zìxíngchē. Gōngyuán lǐ háiyǒu zhuānmén gěi lǎorén duànliàn de dìfang, dàjiā dōu hěn xǐhuān.", "v": "Các công viên ở thành phố này đều miễn phí. Cứ cuối tuần, nhiều phụ huynh đưa con đến thả diều, đạp xe. Trong công viên còn có khu tập riêng cho người già, ai cũng rất thích.", "k": ["公园", "免费", "周末", "孩子", "放风筝", "老人锻炼"], "m": "这段话说的是这个城市的公园。公园都是免费的，周末很多家长带孩子来放风筝、骑自行车。公园里还有专门给老人锻炼的地方，大家都很喜欢。", "a": "audio/de13_c2.mp3", "g": "M", "am": "audio/de13_c2_mau.mp3"}], [{"z": "我刚开始学汉语的时候，觉得声调特别难，常常说错。老师让我每天听十分钟录音，再跟着读。坚持了三个月，我的发音好了很多。", "p": "Wǒgāng kāishǐ xué hànyǔ de shíhou, juéde shēngdiào tèbié nán, chángcháng shuōcuò. Lǎoshī ràng wǒ měitiān tīng shífēnzhōng lùyīn, zài gēnzhe dú. Jiānchí le sāngè yuè, wǒ de fāyīn hǎo le hěnduō.", "v": "Khi mới học tiếng Trung, tôi thấy thanh điệu rất khó, thường nói sai. Cô giáo bảo tôi mỗi ngày nghe ghi âm mười phút rồi đọc theo. Kiên trì ba tháng, phát âm của tôi tốt hơn nhiều.", "k": ["汉语", "声调", "难", "录音", "十分钟", "三个月", "发音"], "m": "这段话说的是我学汉语声调的经历。刚开始我觉得声调很难，常常说错。老师让我每天听十分钟录音，再跟着读。坚持了三个月，我的发音好了很多。", "a": "audio/de14_c1.mp3", "g": "F", "am": "audio/de14_c1_mau.mp3"}, {"z": "昨天下午，小李在路上捡到一个钱包，里面有很多钱和一张身份证。他马上把钱包送到了附近的派出所。晚上，钱包的主人打电话来，一定要请他吃饭。", "p": "Zuótiānxiàwǔ, xiǎo lǐzài lùshàng jiǎn dào yígè qiánbāo, lǐmiàn yǒu hěnduō qián hé yìzhāng shēnfènzhèng. Tā mǎshàng bǎ qiánbāo sòngdào le fùjìn de pàichūsuǒ. Wǎnshàng, qiánbāo de zhǔrén dǎdiànhuà lái, yídìng yào qǐng tā chīfàn.", "v": "Chiều qua Tiểu Lý nhặt được một cái ví trên đường, bên trong có nhiều tiền và một tấm căn cước. Cậu lập tức mang ví đến đồn công an gần đó. Buổi tối, người mất ví gọi điện đến nhất định muốn mời cậu ăn cơm.", "k": ["小李", "捡到", "钱包", "身份证", "派出所", "请他吃饭"], "m": "这段话讲的是小李捡到钱包的事。昨天下午他在路上捡到一个钱包，里面有很多钱和身份证。他马上送到了派出所。晚上钱包的主人打电话来，一定要请他吃饭。", "a": "audio/de14_c2.mp3", "g": "M", "am": "audio/de14_c2_mau.mp3"}], [{"z": "夏天天气热，很多人喜欢喝冰水。可是医生提醒大家，运动以后马上喝冰水，对身体不好。最好先休息一会儿，再喝温水。", "p": "Xiàtiān tiānqì rè, hěnduō rén xǐhuān hē bīngshuǐ. Kěshì yīshēng tíxǐng dàjiā, yùndòng yǐhòu mǎshàng hē bīngshuǐ, duì shēntǐ bùhǎo. Zuìhǎo xiān xiūxi yíhuìr, zài hē wēnshuǐ.", "v": "Mùa hè trời nóng, nhiều người thích uống nước đá. Nhưng bác sĩ nhắc mọi người, vận động xong uống nước đá ngay không tốt cho sức khỏe. Tốt nhất nên nghỉ một lát rồi uống nước ấm.", "k": ["夏天", "冰水", "医生", "运动以后", "休息", "温水"], "m": "这段话说的是夏天喝水的问题。很多人夏天喜欢喝冰水，但医生提醒，运动以后马上喝冰水对身体不好。最好先休息一会儿，再喝温水。", "a": "audio/de15_c1.mp3", "g": "F", "am": "audio/de15_c1_mau.mp3"}, {"z": "我姐姐是一名护士，工作非常辛苦，经常要上夜班。虽然很累，但是每次看到病人身体好了，高高兴兴地出院，她就觉得自己的工作很有意义。", "p": "Wǒ jiějie shì yìmíng hùshì, gōngzuò fēicháng xīnkǔ, jīngcháng yào shàng yèbān. Suīrán hěnlèi, dànshì měicì kàndào bìngrén shēntǐ hǎo le, gāogāoxìngxìng dì chūyuàn, tā jiù juéde zìjǐ de gōngzuò hěn yǒu yìyì.", "v": "Chị gái tôi là y tá, công việc rất vất vả, thường phải trực đêm. Tuy mệt, nhưng mỗi lần thấy bệnh nhân khỏe lại vui vẻ ra viện, chị lại thấy công việc của mình rất có ý nghĩa.", "k": ["姐姐", "护士", "辛苦", "夜班", "病人", "出院", "有意义"], "m": "这段话讲的是我姐姐的工作。她是一名护士，工作很辛苦，经常上夜班。虽然很累，但是看到病人好了出院，她就觉得工作很有意义。", "a": "audio/de15_c2.mp3", "g": "M", "am": "audio/de15_c2_mau.mp3"}], [{"z": "小高买了一辆新自行车，每天骑车上学。有一天下大雨，他把车停在学校门口，放学的时候车不见了。后来他才知道，是保安怕车被雨淋坏，帮他推进了车棚。", "p": "Xiǎo Gāo mǎi le yíliàng xīn zìxíngchē, měitiān qíchē shàngxué. Yǒu yì tiānxià dàyǔ, tā bǎ chē tíng zài xuéxiào ménkǒu, fàngxué de shíhou chē bújiàn le. Hòulái tā cái zhīdào, shì bǎoān pà chē bèi yǔlín huài, bāng tā tuījìn le chēpéng.", "v": "Tiểu Cao mua một chiếc xe đạp mới, ngày nào cũng đạp xe đi học. Một hôm mưa to, cậu để xe trước cổng trường, tan học thì không thấy xe đâu. Sau đó cậu mới biết bảo vệ sợ xe bị mưa làm hỏng nên đã dắt vào nhà để xe giúp.", "k": ["小高", "自行车", "下大雨", "不见了", "保安", "车棚"], "m": "这段话讲的是小高的自行车。他每天骑新自行车上学。有一天下大雨，他把车停在学校门口，放学时车不见了。后来他知道，是保安怕车被雨淋坏，帮他推进了车棚。", "a": "audio/de16_c1.mp3", "g": "F", "am": "audio/de16_c1_mau.mp3"}, {"z": "现在越来越多的年轻人选择在家工作。他们觉得这样不用早起，也不用挤地铁。但是在家工作也有问题，比如很难和同事交流，有时候也容易工作到很晚。", "p": "Xiànzài yuèláiyuè duō de niánqīngrén xuǎnzé zàijiā gōngzuò. Tāmen juéde zhèyàng búyòng zǎoqǐ, yě búyòng jǐ dìtiě. Dànshì zàijiā gōngzuò yě yǒu wèntí, bǐrú hěnnán hé tóngshì jiāoliú, yǒushíhòu yě róngyì gōngzuò dào hěn wǎn.", "v": "Ngày càng nhiều người trẻ chọn làm việc tại nhà. Họ thấy như vậy không phải dậy sớm, không phải chen tàu điện ngầm. Nhưng làm ở nhà cũng có vấn đề, như khó trao đổi với đồng nghiệp, đôi khi dễ làm việc đến rất khuya.", "k": ["年轻人", "在家工作", "不用早起", "挤地铁", "同事交流", "很晚"], "m": "这段话说的是在家工作。越来越多的年轻人选择在家工作，因为不用早起，也不用挤地铁。但是也有问题，比如很难和同事交流，有时还会工作到很晚。", "a": "audio/de16_c2.mp3", "g": "M", "am": "audio/de16_c2_mau.mp3"}], [{"z": "我奶奶不会用智能手机，以前想孩子的时候只能打电话。上个月，我教她怎么视频聊天。现在她每天都和在国外的叔叔视频，高兴极了。", "p": "Wǒ nǎinai búhuì yòng zhìnéngshǒujī, yǐqián xiǎng háizi de shíhou zhǐnéng dǎdiànhuà. Shànggèyuè, wǒjiào tā zěnme shìpín liáotiān. Xiànzài tā měitiān dōu hé zài guówài de shūshu shìpín, gāoxìng jíle.", "v": "Bà tôi không biết dùng điện thoại thông minh, trước đây nhớ con chỉ có thể gọi điện. Tháng trước tôi dạy bà cách gọi video. Bây giờ ngày nào bà cũng gọi video với chú tôi ở nước ngoài, vui lắm.", "k": ["奶奶", "智能手机", "打电话", "视频聊天", "叔叔", "国外"], "m": "这段话讲的是我奶奶学用手机的事。奶奶以前不会用智能手机，想孩子只能打电话。上个月我教她视频聊天，现在她每天和在国外的叔叔视频，非常高兴。", "a": "audio/de17_c1.mp3", "g": "F", "am": "audio/de17_c1_mau.mp3"}, {"z": "小孙很喜欢旅行，可是工资不高。为了省钱，她每次都提前两三个月买机票，住便宜的小旅馆。她说，旅行不一定要花很多钱，重要的是开心。", "p": "Xiǎo Sūn hěn xǐhuān lǚxíng, kěshì gōngzī bùgāo. Wèile shěngqián, tā měicì dōu tíqián liǎngsāngè yuè mǎi jīpiào, zhù piányi de xiǎo lǚguǎn. Tā shuō, lǚxíng bù yídìng yàohuā hěnduō qián, zhòngyào de shì kāixīn.", "v": "Tiểu Tôn rất thích du lịch nhưng lương không cao. Để tiết kiệm, lần nào cô cũng mua vé máy bay trước hai ba tháng, ở nhà nghỉ nhỏ giá rẻ. Cô nói du lịch không nhất thiết tốn nhiều tiền, quan trọng là vui.", "k": ["小孙", "旅行", "工资不高", "省钱", "机票", "小旅馆", "开心"], "m": "这段话讲的是小孙旅行的方法。她喜欢旅行，但是工资不高。为了省钱，她提前两三个月买机票，住便宜的小旅馆。她认为旅行不一定要花很多钱，重要的是开心。", "a": "audio/de17_c2.mp3", "g": "M", "am": "audio/de17_c2_mau.mp3"}], [{"z": "我们班有一个同学叫马克，是从美国来的。他刚来的时候一句汉语也不会说。为了练口语，他每天去食堂和师傅聊天。一年后，他的汉语说得比很多同学都好。", "p": "Wǒmen bānyǒu yígè tóngxué jiào Mǎkè, shìcóng Měiguó lái de. Tā gānglái de shíhou yíjù hànyǔ yě búhuì shuō. Wèile liàn kǒuyǔ, tā měitiān qù shítáng hé shīfu liáotiān. Yìnián hòu, tā de hànyǔ shuō de bǐ hěnduō tóngxué dōu hǎo.", "v": "Lớp tôi có một bạn tên Mark đến từ Mỹ. Lúc mới đến cậu một câu tiếng Trung cũng không biết. Để luyện nói, ngày nào cậu cũng xuống căng tin trò chuyện với các bác đầu bếp. Một năm sau, tiếng Trung của cậu còn giỏi hơn nhiều bạn.", "k": ["马克", "美国", "不会说", "食堂", "师傅", "一年后"], "m": "这段话讲的是我们班的马克。他是从美国来的，刚来时不会说汉语。为了练口语，他每天去食堂和师傅聊天。一年以后，他的汉语比很多同学都好。", "a": "audio/de18_c1.mp3", "g": "F", "am": "audio/de18_c1_mau.mp3"}, {"z": "搬家是一件很麻烦的事。上个月我搬家，光是收拾东西就花了三天。后来朋友给我介绍了一家搬家公司，他们不但帮我打包，还帮我把东西放好，真是太方便了。", "p": "Bānjiā shì yíjiàn hěn máfan de shì. Shànggèyuè wǒ bānjiā, guāngshì shōushí dōngxi jiù huā le sāntiān. Hòulái péngyou gěi wǒ jièshào le yìjiā bānjiā gōngsī, tāmen búdàn bāng wǒ dǎbāo, hái bāng wǒ bǎ dōngxi fàng hǎo, zhēnshìtài fāngbiàn le.", "v": "Chuyển nhà là việc rất phiền. Tháng trước tôi chuyển nhà, chỉ riêng thu dọn đồ đã mất ba ngày. Sau đó bạn giới thiệu cho tôi một công ty chuyển nhà, họ không chỉ đóng gói giúp mà còn xếp đồ vào chỗ, thật tiện quá.", "k": ["搬家", "麻烦", "收拾", "三天", "搬家公司", "打包", "方便"], "m": "这段话说的是我搬家的事。搬家很麻烦，我光收拾东西就花了三天。后来朋友给我介绍了一家搬家公司，他们不但帮我打包，还帮我把东西放好，非常方便。", "a": "audio/de18_c2.mp3", "g": "M", "am": "audio/de18_c2_mau.mp3"}], [{"z": "很多人喜欢在冬天吃火锅。一家人或者几个朋友坐在一起，一边吃一边聊，很热闹。不过，火锅比较辣，也比较油，不能吃得太多。", "p": "Hěnduō rén xǐhuān zài dōngtiān chīhuǒguō. Yìjiārén huòzhě jǐgè péngyou zuòzài yìqǐ, yìbiān chī yìbiān liáo, hěn rènào. Búguò, huǒguō bǐjiào là, yě bǐjiào yóu, bùnéng chī de tài duō.", "v": "Nhiều người thích ăn lẩu vào mùa đông. Cả nhà hoặc mấy người bạn ngồi cùng nhau vừa ăn vừa trò chuyện, rất náo nhiệt. Tuy nhiên lẩu khá cay, khá nhiều dầu mỡ, không nên ăn quá nhiều.", "k": ["冬天", "火锅", "一家人/朋友", "聊", "热闹", "辣", "不能吃得太多"], "m": "这段话说的是冬天吃火锅。一家人或者朋友坐在一起，一边吃一边聊，很热闹。但是火锅比较辣，也比较油，所以不能吃得太多。", "a": "audio/de19_c1.mp3", "g": "F", "am": "audio/de19_c1_mau.mp3"}, {"z": "王先生的儿子今年考上了大学，要去南方读书。出发前一天，王先生帮儿子准备了很多东西，还一遍一遍地告诉他要注意身体。儿子笑着说：\"爸，我已经长大了。\"", "p": "Wángxiānsheng de érzi jīnnián kǎoshàng le dàxué, yào qù nánfāng dúshū. Chūfā qiányìtiān, wángxiānsheng bāng érzi zhǔnbèi le hěnduō dōngxi, hái yíbiàn yibiàn dì gàosu tā yào zhùyì shēntǐ. Érzi xiào zhe shuō: \"bà, wǒ yǐjīng zhǎngdà le. \"", "v": "Con trai ông Vương năm nay đỗ đại học, sẽ vào miền Nam học. Hôm trước khi đi, ông Vương chuẩn bị cho con rất nhiều đồ, còn dặn đi dặn lại phải giữ sức khỏe. Con trai cười nói: \"Bố ơi, con lớn rồi.\"", "k": ["王先生", "儿子", "大学", "南方", "注意身体", "长大了"], "m": "这段话讲的是王先生和儿子。儿子今年考上了大学，要去南方读书。出发前，王先生帮他准备了很多东西，还一遍一遍地让他注意身体。儿子笑着说自己已经长大了。", "a": "audio/de19_c2.mp3", "g": "M", "am": "audio/de19_c2_mau.mp3"}], [{"z": "我家附近有一条小河，以前河里有很多垃圾，水也很脏。去年政府花了很多钱治理，现在河水变清了，两边种上了花和树，成了大家散步的好地方。", "p": "Wǒjiā fùjìn yǒu yìtiáo xiǎohé, yǐqián hélǐ yǒu hěnduō lājī, shuǐ yě hěnzāng. Qùnián zhèngfǔ huā le hěnduō qián zhìlǐ, xiànzài héshuǐ biànqīng le, liǎngbiān zhòngshàng le huā hé shù, chéng le dàjiā sànbù de hǎo dìfang.", "v": "Gần nhà tôi có một con sông nhỏ, trước đây trên sông nhiều rác, nước rất bẩn. Năm ngoái chính quyền chi nhiều tiền cải tạo, giờ nước sông trong, hai bên trồng hoa và cây, trở thành nơi đi dạo lý tưởng của mọi người.", "k": ["小河", "垃圾", "脏", "去年", "变清", "花和树", "散步"], "m": "这段话说的是我家附近的小河。以前河里有很多垃圾，水很脏。去年政府花钱治理，现在河水变清了，两边种了花和树，成了大家散步的好地方。", "a": "audio/de20_c1.mp3", "g": "F", "am": "audio/de20_c1_mau.mp3"}, {"z": "小杨每天上班都要喝三杯咖啡。最近他晚上总是睡不着，白天没有精神。医生告诉他，是咖啡喝得太多了。现在他每天只喝一杯，睡觉好多了。", "p": "Xiǎo Yáng měitiān shàngbān dōu yào hē sānbēi kāfēi. Zuìjìn tā wǎnshàng zǒngshì shuìbùzhe, báitiān méiyǒu jīngshén. Yīshēng gàosu tā, shì kāfēi hēde tàiduō le. Xiànzài tā měitiān zhǐ hēyìbēi, shuìjiào hǎoduō le.", "v": "Ngày nào đi làm Tiểu Dương cũng uống ba cốc cà phê. Gần đây tối nào cậu cũng mất ngủ, ban ngày uể oải. Bác sĩ bảo là do uống quá nhiều cà phê. Bây giờ mỗi ngày cậu chỉ uống một cốc, ngủ tốt hơn nhiều.", "k": ["小杨", "三杯咖啡", "睡不着", "没有精神", "医生", "一杯"], "m": "这段话讲的是小杨喝咖啡的事。他每天喝三杯咖啡，最近晚上睡不着，白天没精神。医生说是咖啡喝得太多了。现在他每天只喝一杯，睡得好多了。", "a": "audio/de20_c2.mp3", "g": "M", "am": "audio/de20_c2_mau.mp3"}], [{"z": "有些父母怕孩子吃苦，什么事都帮孩子做。其实，让孩子自己洗衣服、收拾房间，能培养他们的能力。孩子做得不好也没关系，多做几次就会了。", "p": "Yǒuxiē fùmǔ pà háizi chīkǔ, shénme shì dōu bāng háizi zuò. Qíshí, ràng háizi zìjǐ xǐyīfu, shōushí fángjiān, néng péiyǎng tāmen de nénglì. Háizi zuò de bùhǎo yě méiguānxì, duō zuò jǐcì jiù huì le.", "v": "Có bố mẹ sợ con vất vả nên việc gì cũng làm hộ con. Thật ra để con tự giặt quần áo, dọn phòng có thể rèn luyện năng lực cho chúng. Con làm chưa tốt cũng không sao, làm vài lần là được.", "k": ["父母", "孩子", "帮孩子做", "洗衣服", "收拾房间", "能力", "多做几次"], "m": "这段话说的是父母应该怎样教育孩子。有些父母什么事都帮孩子做，其实让孩子自己洗衣服、收拾房间，能培养能力。做得不好没关系，多做几次就会了。", "a": "audio/de21_c1.mp3", "g": "F", "am": "audio/de21_c1_mau.mp3"}, {"z": "小周第一次参加面试，非常紧张。面试的时候，他发现自己忘了带简历。没想到经理说没关系，让他介绍一下自己。小周说得很清楚，最后得到了这份工作。", "p": "Xiǎo Zhōu dìyīcì cānjiā miànshì, fēicháng jǐnzhāng. Miànshì de shíhou, tā fāxiànzìjǐ wàng le dài jiǎnlì. Méixiǎngdào jīnglǐ shuō méiguānxì, ràng tā jièshào yíxià zìjǐ. Xiǎo Zhōu shuō de hěn qīngchu, zuìhòu dédào le zhèfèn gōngzuò.", "v": "Tiểu Chu lần đầu đi phỏng vấn, rất căng thẳng. Lúc phỏng vấn cậu phát hiện quên mang sơ yếu lý lịch. Không ngờ giám đốc nói không sao, bảo cậu tự giới thiệu. Tiểu Chu nói rất rõ ràng, cuối cùng đã nhận được công việc.", "k": ["小周", "面试", "紧张", "忘了带简历", "介绍", "工作"], "m": "这段话讲的是小周第一次面试。他很紧张，还忘了带简历。没想到经理说没关系，让他介绍自己。小周说得很清楚，最后得到了这份工作。", "a": "audio/de21_c2.mp3", "g": "M", "am": "audio/de21_c2_mau.mp3"}], [{"z": "我们小区新开了一家快递站，离家只有两分钟。以前取快递要走二十分钟，现在下楼就能拿到。快递站晚上九点才关门，下班以后去也来得及。", "p": "Wǒmen xiǎoqū xīnkāi le yìjiā kuàidì zhàn, líjiā zhǐyǒu liǎngfēnzhōng. Yǐqián qǔ kuàidì yào zǒu èrshífēnzhōng, xiànzài xiàlóu jiù néng nádào. Kuàidì zhàn wǎnshàng jiǔdiǎn cái guānmén, xiàbān yǐhòu qù yě láidejí.", "v": "Khu nhà tôi mới mở một điểm nhận chuyển phát, cách nhà chỉ hai phút. Trước đây lấy hàng phải đi bộ hai mươi phút, giờ xuống tầng là lấy được. Điểm nhận chín giờ tối mới đóng cửa, tan làm đến lấy vẫn kịp.", "k": ["小区", "快递站", "两分钟", "二十分钟", "九点", "来得及"], "m": "这段话说的是小区新开的快递站。它离家只有两分钟，以前取快递要走二十分钟，现在下楼就能拿到。快递站晚上九点才关门，下班以后去也来得及。", "a": "audio/de22_c1.mp3", "g": "F", "am": "audio/de22_c1_mau.mp3"}, {"z": "很多人以为学东西要年轻的时候才行。我妈妈五十岁开始学弹钢琴，现在已经能弹好几首曲子了。她说，只要喜欢，什么时候开始都不晚。", "p": "Hěnduō rén yǐwéi xué dōngxi yào niánqīng de shíhou cáixíng. Wǒ māma wǔshísuì kāishǐ xué tángāngqín, xiànzài yǐjīng néngdàn hǎo jǐshǒu qǔzi le. Tā shuō, zhǐyào xǐhuān, shénme shíhou kāishǐ dōu bùwǎn.", "v": "Nhiều người cho rằng học gì cũng phải lúc còn trẻ. Mẹ tôi năm mươi tuổi mới bắt đầu học đàn piano, giờ đã đàn được mấy bản nhạc. Mẹ nói chỉ cần thích thì bắt đầu lúc nào cũng không muộn.", "k": ["妈妈", "五十岁", "钢琴", "好几首曲子", "喜欢", "不晚"], "m": "这段话讲的是我妈妈学钢琴。很多人以为年轻时才能学东西，可是我妈妈五十岁开始学钢琴，现在能弹好几首曲子了。她说只要喜欢，什么时候开始都不晚。", "a": "audio/de22_c2.mp3", "g": "M", "am": "audio/de22_c2_mau.mp3"}], [{"z": "今天早上，我坐出租车去机场。路上司机发现我很着急，就选了一条人少的小路。结果我比原来计划早到了二十分钟，顺利地上了飞机。", "p": "Jīntiān zǎoshàng, wǒ zuò chūzūchē qù jīchǎng. Lùshàng sījī fāxiàn wǒ hěnzháojí, jiù xuǎn le yìtiáo rénshǎo de xiǎolù. Jiéguǒ wǒ bǐ yuánlái jìhuà zǎodào le èrshífēnzhōng, shùnlì dìshàng le fēijī.", "v": "Sáng nay tôi đi taxi ra sân bay. Trên đường tài xế thấy tôi rất vội nên chọn một con đường nhỏ ít xe. Kết quả tôi đến sớm hơn dự định hai mươi phút, lên máy bay thuận lợi.", "k": ["出租车", "机场", "着急", "司机", "小路", "二十分钟", "飞机"], "m": "这段话说的是我坐出租车去机场的事。司机发现我很着急，就走了一条人少的小路。结果我比计划早到了二十分钟，顺利上了飞机。", "a": "audio/de23_c1.mp3", "g": "F", "am": "audio/de23_c1_mau.mp3"}, {"z": "小黄是一个大学生，暑假在一家咖啡店打工。虽然每天要站七八个小时，但是她学会了做咖啡，还认识了很多有意思的客人。她觉得这个暑假过得很有意义。", "p": "Xiǎo huángshì yígè dàxuéshēng, shǔjià zài yìjiā kāfēidiàn dǎgōng. Suīrán měitiān yào zhàn qībāgè xiǎoshí, dànshì tā xuéhuì le zuò kāfēi, hái rènshi le hěnduō yǒuyìsi de kèrén. Tā juéde zhège shǔjià guòde hěn yǒu yìyì.", "v": "Tiểu Hoàng là sinh viên, kỳ nghỉ hè làm thêm ở một quán cà phê. Tuy mỗi ngày phải đứng bảy tám tiếng, nhưng cô học được cách pha cà phê và quen nhiều vị khách thú vị. Cô thấy kỳ nghỉ hè này rất ý nghĩa.", "k": ["小黄", "暑假", "咖啡店", "打工", "七八个小时", "做咖啡", "有意义"], "m": "这段话讲的是小黄暑假打工的事。她在咖啡店打工，虽然每天站七八个小时，但是学会了做咖啡，还认识了很多有意思的客人。她觉得这个暑假很有意义。", "a": "audio/de23_c2.mp3", "g": "M", "am": "audio/de23_c2_mau.mp3"}], [{"z": "现在很多城市都有共享自行车。用手机扫一下码就能骑走，到了地方随便停。可是有的人把车停在路中间，给别人带来很多麻烦。", "p": "Xiànzài hěnduō chéngshì dōu yǒu gòngxiǎng zìxíngchē. Yòng shǒujī sǎo yíxià mǎ jiù néng qí zǒu, dào le dìfang suíbiàn tíng. Kěshì yǒu de rén bǎ chē tíng zài lù zhōngjiān, gěi biérén dàilái hěnduō máfan.", "v": "Bây giờ nhiều thành phố có xe đạp công cộng. Dùng điện thoại quét mã là đạp đi được, đến nơi thì để ở đâu cũng được. Nhưng có người để xe giữa đường, gây nhiều phiền phức cho người khác.", "k": ["共享自行车", "手机", "扫", "停", "路中间", "麻烦"], "m": "这段话说的是共享自行车。用手机扫码就能骑，到了地方就可以停，很方便。但是有的人把车停在路中间，给别人带来很多麻烦。", "a": "audio/de24_c1.mp3", "g": "F", "am": "audio/de24_c1_mau.mp3"}, {"z": "我的朋友小丁做事总是很马虎。上次去旅行，他到了机场才发现护照忘在家里了，只好坐出租车回去拿，差点儿没赶上飞机。从那以后，他出门前都会检查一遍。", "p": "Wǒ de péngyou Xiǎo Dīng zuòshì zǒngshì hěn mǎhǔ. Shàngcì qù lǚxíng, tā dào le jīchǎng cái fāxiàn hùzhào wàng zài jiālǐ le, zhǐhǎo zuò chūzūchē huíqù ná, chàdiǎnr méi gǎnshàng fēijī. Cóngnàyǐhòu, tāchū ménqián dōu huì jiǎnchá yíbiàn.", "v": "Bạn tôi Tiểu Đinh làm gì cũng rất cẩu thả. Lần trước đi du lịch, đến sân bay cậu mới phát hiện quên hộ chiếu ở nhà, đành bắt taxi về lấy, suýt nữa lỡ chuyến bay. Từ đó trở đi, trước khi ra khỏi nhà cậu đều kiểm tra một lượt.", "k": ["小丁", "马虎", "机场", "护照", "忘在家里", "差点儿", "检查"], "m": "这段话讲的是小丁的故事。他做事很马虎，上次旅行到了机场才发现护照忘在家里，只好回去拿，差点儿没赶上飞机。从那以后，他出门前都会检查一遍。", "a": "audio/de24_c2.mp3", "g": "M", "am": "audio/de24_c2_mau.mp3"}], [{"z": "学校举行了一次运动会。我们班的小明平时很少运动，大家都没想到他报名参加了长跑。比赛那天，他虽然跑了最后一名，但是坚持跑完了，同学们都为他鼓掌。", "p": "Xuéxiào jǔxíng le yícì yùndònghuì. Wǒmen bān de Xiǎo Míng píngshí hěnshǎo yùndòng, dàjiā dōu méixiǎngdào tā bàomíng cānjiā le chángpǎo. Bǐsài nàtiān, tā suīrán pǎo le zuìhòu yìmíng, dànshì jiānchí pǎo wán le, tóngxué men dōu wèi tā gǔzhǎng.", "v": "Trường tổ chức một hội thao. Tiểu Minh lớp tôi bình thường ít vận động, mọi người không ngờ cậu đăng ký chạy đường dài. Hôm thi, tuy cậu về chót nhưng đã kiên trì chạy hết, các bạn đều vỗ tay cho cậu.", "k": ["运动会", "小明", "很少运动", "长跑", "最后一名", "坚持跑完", "鼓掌"], "m": "这段话讲的是学校运动会上小明的事。小明平时很少运动，却报名参加了长跑。比赛时他虽然跑了最后一名，但是坚持跑完了，同学们都为他鼓掌。", "a": "audio/de25_c1.mp3", "g": "F", "am": "audio/de25_c1_mau.mp3"}, {"z": "有的人买东西喜欢只看价格，觉得越便宜越好。其实，便宜的东西有时候质量不好，用不了多久就坏了，最后反而要花更多的钱。", "p": "Yǒu de rén mǎi dōngxi xǐhuān zhǐ kàn jiàgé, juéde yuè piányi yuè hǎo. Qíshí, piányi de dōngxi yǒushíhòu zhìliàng bùhǎo, yòng bùliǎo duōjiǔ jiù huài le, zuìhòu fǎn'ér yàohuā gèng duō de qián.", "v": "Có người mua đồ chỉ thích xem giá, cho rằng càng rẻ càng tốt. Thật ra đồ rẻ đôi khi chất lượng kém, dùng chẳng được bao lâu đã hỏng, cuối cùng lại phải tốn nhiều tiền hơn.", "k": ["买东西", "价格", "便宜", "质量不好", "坏了", "花更多的钱"], "m": "这段话说的是买东西不能只看价格。有的人觉得越便宜越好，其实便宜的东西有时质量不好，很快就坏了，最后反而要花更多的钱。", "a": "audio/de25_c2.mp3", "g": "M", "am": "audio/de25_c2_mau.mp3"}], [{"z": "小吴的公司离家很远，每天来回要三个小时。她觉得太累了，就在公司附近租了一个小房子。虽然房租贵了一点，但是她每天能多睡一个小时，工作也更有精神了。", "p": "Xiǎo Wú de gōngsī líjiā hěn yuǎn, měitiān láihuí yào sāngè xiǎoshí. Tā juéde tàilèi le, jiù zài gōngsī fùjìn zū le yígè xiǎo fángzi. Suīrán fángzū guì le yìdiǎn, dànshì tā měitiān néng duō shuì yígè xiǎoshí, gōngzuò yě gèng yǒu jīngshén le.", "v": "Công ty của Tiểu Ngô rất xa nhà, mỗi ngày đi về mất ba tiếng. Cô thấy quá mệt nên thuê một căn phòng nhỏ gần công ty. Tuy tiền thuê đắt hơn một chút nhưng mỗi ngày cô được ngủ thêm một tiếng, làm việc cũng tỉnh táo hơn.", "k": ["小吴", "离家很远", "三个小时", "租", "房租贵", "多睡一个小时", "精神"], "m": "这段话讲的是小吴租房子的事。她的公司离家很远，每天来回三个小时，太累了，就在公司附近租了个小房子。虽然房租贵一点，但是她每天能多睡一个小时，工作更有精神了。", "a": "audio/de26_c1.mp3", "g": "F", "am": "audio/de26_c1_mau.mp3"}, {"z": "春节的时候，中国人有很多习惯。比如，大家要回家和家人一起吃年夜饭，孩子们会收到红包，很多地方还会放烟花。春节是中国最重要的节日。", "p": "Chūnjié de shíhou, Zhōngguó rényǒu hěnduō xíguàn. Bǐrú, dàjiā yào huíjiā hé jiārén yìqǐ chī niányèfàn, háizi men huì shōudào hóngbāo, hěnduō dìfang háihuìfàng yānhuā. Chūnjié shì Zhōngguó zuì zhòngyào de jiérì.", "v": "Dịp Tết, người Trung Quốc có nhiều phong tục. Chẳng hạn mọi người về nhà ăn bữa cơm tất niên cùng gia đình, trẻ con được nhận lì xì, nhiều nơi còn bắn pháo hoa. Tết là ngày lễ quan trọng nhất của Trung Quốc.", "k": ["春节", "回家", "年夜饭", "红包", "烟花", "最重要的节日"], "m": "这段话说的是中国春节的习惯。春节时大家要回家和家人一起吃年夜饭，孩子们会收到红包，很多地方还放烟花。春节是中国最重要的节日。", "a": "audio/de26_c2.mp3", "g": "M", "am": "audio/de26_c2_mau.mp3"}], [{"z": "我同事小郑特别喜欢拍照。每次去旅行，他都会拍几百张照片。回来以后，他会选出最好看的，做成一本相册送给一起去的朋友。大家都很喜欢他的礼物。", "p": "Wǒ tóngshì Xiǎo Zhèng tèbié xǐhuān pāizhào. Měicì qù lǚxíng, tā dōu huì pāi jǐbǎizhāng zhàopiān. Huílái yǐhòu, tāhuì xuǎnchū zuì hǎokàn de, zuòchéng yìběn xiàngcè sònggěi yìqǐ qù de péngyou. Dàjiā dōu hěn xǐhuān tā de lǐwù.", "v": "Đồng nghiệp tôi là Tiểu Trịnh rất thích chụp ảnh. Mỗi lần đi du lịch cậu chụp mấy trăm tấm. Về nhà cậu chọn những tấm đẹp nhất làm thành album tặng những người bạn đi cùng. Ai cũng thích món quà của cậu.", "k": ["小郑", "拍照", "旅行", "几百张", "相册", "朋友", "礼物"], "m": "这段话讲的是我的同事小郑。他特别喜欢拍照，每次旅行都拍几百张照片。回来以后，他选出最好看的做成相册，送给一起去的朋友，大家都很喜欢。", "a": "audio/de27_c1.mp3", "g": "F", "am": "audio/de27_c1_mau.mp3"}, {"z": "下雨天开车一定要小心。路上比较滑，车不容易停下来，所以要开得慢一点，和前面的车保持距离。如果雨特别大，最好先停下来，等雨小了再走。", "p": "Xiàyǔtiān kāichē yídìng yào xiǎoxīn. Lùshàng bǐjiào huá, chē bù róngyì tíngxiàlái, suǒyǐ yào kāidemàn yìdiǎn, hé qiánmiàn de chē bǎochí jùlí. Rúguǒ yǔ tèbié dà, zuìhǎo xiān tíngxiàlái, děng yǔ xiǎo le zài zǒu.", "v": "Trời mưa lái xe nhất định phải cẩn thận. Đường khá trơn, xe khó dừng lại, nên phải chạy chậm hơn, giữ khoảng cách với xe phía trước. Nếu mưa quá to, tốt nhất dừng lại trước, đợi mưa nhỏ rồi đi tiếp.", "k": ["下雨天", "开车", "小心", "滑", "慢一点", "保持距离", "停下来"], "m": "这段话说的是下雨天开车要注意什么。下雨天路滑，车不容易停，所以要开慢一点，和前面的车保持距离。如果雨特别大，最好先停下来，等雨小了再走。", "a": "audio/de27_c2.mp3", "g": "M", "am": "audio/de27_c2_mau.mp3"}], [{"z": "小许以前很胖，走几步路就累。去年他下决心减肥，不吃晚饭，每天跑步五公里。半年以后，他瘦了二十斤，人也变得自信了。", "p": "Xiǎo Xǔ yǐqián hěnpàng, zǒu jǐbù lù jiù lèi. Qùnián tā xiàjuéxīn jiǎnféi, bù chīwǎnfàn, měitiān pǎobù wǔgōnglǐ. Bànnián yǐhòu, tā shòu le èrshíjīn, rén yě biànde zìxìn le.", "v": "Trước đây Tiểu Hứa rất béo, đi vài bước đã mệt. Năm ngoái cậu quyết tâm giảm cân, không ăn tối, mỗi ngày chạy năm cây số. Nửa năm sau, cậu giảm mười cân, người cũng tự tin hơn.", "k": ["小许", "胖", "减肥", "跑步", "五公里", "半年", "二十斤", "自信"], "m": "这段话讲的是小许减肥的事。他以前很胖，去年下决心减肥，不吃晚饭，每天跑步五公里。半年以后，他瘦了二十斤，也变得更自信了。", "a": "audio/de28_c1.mp3", "g": "F", "am": "audio/de28_c1_mau.mp3"}, {"z": "现在很多人喜欢养花。养花不但能让房间更漂亮，还能让人心情放松。不过，不同的花需要的水和阳光不一样，养之前最好先了解清楚。", "p": "Xiànzài hěnduō rén xǐhuān yǎnghuā. Yǎnghuā búdàn néng ràng fángjiān gèng piàoliang, hái néng ràng rén xīnqíng fàngsōng. Búguò, bùtóng de huā xūyào de shuǐ hé yángguāng bù yíyàng, yǎng zhīqián zuìhǎo xiān liǎojiě qīngchu.", "v": "Bây giờ nhiều người thích trồng hoa. Trồng hoa không chỉ làm căn phòng đẹp hơn mà còn khiến tâm trạng thư thái. Tuy nhiên, mỗi loại hoa cần lượng nước và ánh nắng khác nhau, trước khi trồng tốt nhất nên tìm hiểu kỹ.", "k": ["养花", "漂亮", "心情放松", "水和阳光", "不一样", "了解清楚"], "m": "这段话说的是养花。养花能让房间更漂亮，也能让人心情放松。但是不同的花需要的水和阳光不一样，所以养之前最好先了解清楚。", "a": "audio/de28_c2.mp3", "g": "M", "am": "audio/de28_c2_mau.mp3"}], [{"z": "上周六是我的生日，我本来以为大家都忘了。没想到晚上回到家，打开门一看，朋友们都在屋里，桌子上还放着一个大蛋糕。那是我过得最开心的一个生日。", "p": "Shàng zhōuliù shì wǒ de shēngrì, wǒ běnlái yǐwéi dàjiā dōu wàng le. Méixiǎngdào wǎnshàng huídào jiā, dǎkāimén yíkàn, péngyou men dōu zài wūlǐ, zhuōzi shàng hái fàng zhe yígè dà dàngāo. Nà shì wǒ guò de zuì kāixīn de yígè shēngrì.", "v": "Thứ bảy tuần trước là sinh nhật tôi, tôi cứ tưởng mọi người đã quên. Không ngờ tối về nhà mở cửa ra, các bạn đều ở trong phòng, trên bàn còn có một chiếc bánh kem to. Đó là sinh nhật vui nhất của tôi.", "k": ["生日", "忘了", "没想到", "朋友", "蛋糕", "最开心"], "m": "这段话讲的是我上周六的生日。我以为大家都忘了，没想到晚上回家一开门，朋友们都在屋里，桌上还有一个大蛋糕。那是我最开心的一个生日。", "a": "audio/de29_c1.mp3", "g": "F", "am": "audio/de29_c1_mau.mp3"}, {"z": "我们公司规定，每个员工每年有十天假期。很多同事喜欢把假期放在一起，去远一点的地方旅游。但是我更喜欢每次休息两三天，在家附近走走，好好放松一下。", "p": "Wǒmen gōngsī guīdìng, měigè yuángōng měinián yǒu shítiān jiàqī. Hěnduō tóngshì xǐhuān bǎ jiàqī fàngzài yìqǐ, qù yuǎn yìdiǎn de dìfang lǚyóu. Dànshì wǒ gèng xǐhuān měicì xiūxi liǎngsāntiān, zàijiā fùjìn zǒuzǒu, hǎohǎo fàngsōng yíxià.", "v": "Công ty tôi quy định mỗi nhân viên một năm có mười ngày nghỉ phép. Nhiều đồng nghiệp thích dồn phép lại để đi du lịch xa. Nhưng tôi thích mỗi lần nghỉ hai ba ngày, đi loanh quanh gần nhà, thư giãn cho thật tốt.", "k": ["公司", "十天假期", "放在一起", "远一点", "两三天", "家附近", "放松"], "m": "这段话说的是公司的假期。每个员工每年有十天假，很多同事喜欢放在一起去远的地方旅游。但是说话人更喜欢每次休息两三天，在家附近走走，好好放松。", "a": "audio/de29_c2.mp3", "g": "M", "am": "audio/de29_c2_mau.mp3"}], [{"z": "小秦的电脑突然打不开了，里面有明天要交的报告。他急得不知道怎么办。同屋的小何是学电脑的，只用了半个小时就帮他修好了，报告也都还在。", "p": "Xiǎo Qín de diànnǎo tūrán dǎbùkāi le, lǐmiàn yǒu míngtiān yàojiāo de bàogào. Tā jí de bù zhīdào zěnmebàn. Tóngwū de Xiǎo Hé shì xué diànnǎo de, zhǐyòng le bàngè xiǎoshí jiù bāng tā xiūhǎo le, bàogào yě dōu hái zài.", "v": "Máy tính của Tiểu Tần đột nhiên không mở được, trong đó có bản báo cáo ngày mai phải nộp. Cậu sốt ruột không biết làm sao. Bạn cùng phòng là Tiểu Hà học công nghệ thông tin, chỉ mất nửa tiếng đã sửa xong giúp cậu, bản báo cáo vẫn còn nguyên.", "k": ["小秦", "电脑", "打不开", "报告", "小何", "半个小时", "修好"], "m": "这段话讲的是小秦的电脑坏了。电脑打不开了，里面有明天要交的报告，他很着急。同屋的小何是学电脑的，只用半个小时就帮他修好了，报告也还在。", "a": "audio/de30_c1.mp3", "g": "F", "am": "audio/de30_c1_mau.mp3"}, {"z": "我妹妹特别爱看书，每个月都要买好几本。后来家里的书架放不下了，她就把看完的书送到社区的图书角，让别人也能看。现在，很多邻居也开始把自己的书送过去。", "p": "Wǒ mèimei tèbié ài kànshū, měigè yuè dōu yào mǎi hǎojǐběn. Hòulái jiālǐ de shūjià fàngbúxià le, tā jiù bǎ kàn wán de shū sòngdào shèqū de túshū jiǎo, ràng biérén yě néng kàn. Xiànzài, hěnduō línjū yě kāishǐ bǎ zìjǐ de shū sòng guòqù.", "v": "Em gái tôi rất thích đọc sách, tháng nào cũng mua mấy quyển. Sau đó giá sách ở nhà không để vừa nữa, em đem những quyển đã đọc xong đến góc thư viện của khu phố để người khác cũng được đọc. Bây giờ nhiều hàng xóm cũng bắt đầu mang sách của mình đến.", "k": ["妹妹", "看书", "书架", "放不下", "图书角", "邻居"], "m": "这段话讲的是我妹妹。她特别爱看书，每个月都买好几本。后来书架放不下了，她就把看完的书送到社区的图书角，让别人也能看。现在很多邻居也开始把书送过去。", "a": "audio/de30_c2.mp3", "g": "M", "am": "audio/de30_c2_mau.mp3"}]];
+const $=id=>document.getElementById(id);
+const KEY="kh_hskk4_p1_retell_v1";
+let hist={};try{hist=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(hist))}catch(e){}};
+try{$("stu").value=localStorage.getItem(KEY+"_name")||""}catch(e){}
+$("stu").oninput=()=>{try{localStorage.setItem(KEY+"_name",$("stu").value)}catch(e){}};
+const PASS=60;
+let runScored=false;
+let cur=0, gender="F", running=false, token=0, done=new Set(), qi=-1, t0=0, clk=null;
+const N=()=>T[cur].length;
+const C=2*Math.PI*52; $("arc").style.strokeDasharray=C; $("arc").style.strokeDashoffset=0;
+const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+":"+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")};
+const mmss=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+const today=d=>{d=new Date(d);return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear()};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function renderTests(){
+  $("tests").innerHTML="";
+  T.forEach((_,k)=>{
+    const h=hist[k]||[],last=h[h.length-1];
+    const li=document.createElement("li"),b=document.createElement("button");
+    b.setAttribute("aria-current",k===cur);
+    b.innerHTML=`<span class="nm">Đề ${k+1}</span><span class="st${last?" ok":""}">${last?(last.scored?last.avg+"%":"Đã làm"):"Chưa làm"}</span>`;
+    b.onclick=()=>{if(running)stopTest();select(k)};
+    li.appendChild(b);$("tests").appendChild(li);
+  });
+}
+function select(k){
+  cur=k;done=new Set();qi=-1;
+  $("title").innerHTML=`Đề ${k+1}<span>听后复述</span>`;
+  resetStage();$("last").textContent="";renderTests();renderGrid();renderHist();renderReview();$("clock").textContent="00:00";
+}
+function renderGrid(){
+  $("grid").innerHTML="";
+  for(let i=0;i<N();i++){const b=document.createElement("button");b.textContent="Câu "+(i+1);
+    b.className=(done.has(i)?"done":"")+(i===qi&&running?" cur":"");
+    b.onclick=()=>{if(!running)previewQ(i)};$("grid").appendChild(b);}
+  $("nDone").textContent=done.size;$("nTodo").textContent=N()-done.size;
+}
+function renderHist(){
+  const h=hist[cur]||[];
+  if(!h.length){$("hist").innerHTML=`<tr><td colspan="5" class="empty">Em chưa làm đề này. Bấm “Bắt đầu làm bài” để làm.</td></tr>`;return;}
+  $("hist").innerHTML=h.slice().reverse().map((r,j)=>`<tr><td>${esc(r.name||"—")}</td><td>${today(r.at)}<br><span class="tag">Luyện tập</span><span class="tag">Speaking</span></td><td class="num">${r.scored?`${r.avg}% ý chính<small>Đạt ${r.score}/${r.n} câu</small>`:`${r.score}/${r.n} câu<small>Không chấm điểm</small>`}</td><td class="num">${fmt(r.sec)}</td><td><button class="link" data-r="${h.length-1-j}">Xem chi tiết</button></td></tr>`).join("");
+  $("hist").querySelectorAll(".link").forEach(b=>b.onclick=()=>detail(+b.dataset.r));
+}
+function detail(r){
+  const rec=hist[cur][r];
+  $("mT").textContent=`Đề ${cur+1} · Chi tiết bài làm`;
+  $("mSub").innerHTML=`${rec.name?esc(rec.name)+" · ":""}Ngày ${today(rec.at)}${rec.scored?` · Trung bình <b>${rec.avg}%</b> ý chính · Đạt (≥${PASS}%) <b>${rec.score}/${rec.n}</b> câu`:` · Đã làm ${rec.score}/${rec.n} câu`} · Thời gian ${fmt(rec.sec)}`;
+  const aud=audioStore[cur+"_"+rec.at]||{};
+  $("mList").innerHTML=T[cur].map((s,i)=>{
+    const y=rec.done.includes(i),it=(rec.items||{})[i];
+    let head=`<span class="sc ${y?"m":"b"}">${y?"Đã làm":"Chưa làm"}</span>`,kws="",said="";
+    if(rec.scored&&y&&it){
+      head=`<span class="sc ${it.pct>=80?"g":it.pct>=PASS?"m":"b"}">${it.pct}% ý chính</span>`;
+      kws=`<div class="lb">Ý chính cần nói (xanh = em đã nói)</div><div class="kws">${s.k.map((k,j)=>`<span class="kw ${it.hit.includes(j)?"ok":"no"}">${k.split("/")[0]}</span>`).join("")}</div>`;
+      said=`<div class="lb">Em đã nói</div><div class="said">${it.said?esc(it.said):"<i>(máy không nghe thấy)</i>"}</div>`;
+    } else kws=`<div class="lb">Ý chính cần nói</div><div class="kws">${s.k.map(k=>`<span class="kw">${k.split("/")[0]}</span>`).join("")}</div>`;
+    const au=aud[i]?`<div><audio controls preload="none" src="${aud[i].url}"></audio><a class="dl" href="${aud[i].url}" download="De${cur+1}_Cau${i+1}.${aud[i].ext}">Tải bản ghi</a></div>`:"";
+    return `<div class="q"><h4>Câu ${i+1} ${head}</h4><div class="lb">Đoạn nghe</div><div class="h">${s.z}</div><div class="p">${s.p}</div><div class="v">${s.v}</div>${kws}${said}${au}<div class="lb">Bài kể lại mẫu</div><div class="m">${s.m}</div></div>`}).join("")
+    +`<p class="hint">Máy chấm theo <b>ý chính</b> (từ khóa) em nói được. Phát âm và thanh điệu giáo viên nghe qua bản ghi âm. ${Object.keys(aud).length?"":"Bản ghi âm chỉ nghe được ngay sau khi làm bài, khi chưa đóng trang."}</p>`;
+  $("modal").hidden=false;$("mClose").focus();
+}
+$("mClose").onclick=()=>$("modal").hidden=true;
+$("modal").onclick=e=>{if(e.target.id==="modal")$("modal").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").hidden=true});
+
+/* Giọng đọc phổ thông đại lục */
+const synth=window.speechSynthesis;let voices=[],vF=null,vM=null,fakeM=false;
+const FEM=/xiaoxiao|xiaoyi|xiaohan|xiaomo|xiaoxuan|xiaorui|xiaochen|xiaoshuang|xiaomeng|xiaoqiu|xiaozhen|xiaoyan|huihui|yaoyao|tingting|lili|shasha|female|女|google/i;
+const MAL=/yunxi|yunyang|yunjian|yunfeng|yunhao|yunze|yunye|yunjie|kangkang|male|男|li-?mu|liang/i;
+const DIALECT=/liaoning|shaanxi|sichuan|henan|shandong|northeast|xiaobei|xiaoni|yunxia|taiwan|hong ?kong|cantonese|粤|臺|台|香港|hanhan|zhiwei|yating|hiugaai|hiumaan|wanlung|sinji|meijia/i;
+const PF=["xiaoxiao","xiaoyi","xiaochen","huihui","yaoyao","tingting","google"],PM=["yunxi","yunjian","yunyang","yunze","kangkang","li-mu","limu"];
+const rank=(v,p)=>{const n=v.name.toLowerCase();let r=p.findIndex(x=>n.includes(x));r=r<0?99:r;if(/natural|online/i.test(v.name))r-=.5;return r};
+function loadVoices(){
+  voices=(synth?synth.getVoices():[]).filter(v=>/^(zh|cmn)[-_](cn|hans)/i.test(v.lang)&&!DIALECT.test(v.name));
+  const f=voices.filter(v=>FEM.test(v.name)&&!MAL.test(v.name.replace(/female/i,""))).sort((a,b)=>rank(a,PF)-rank(b,PF));
+  const m=voices.filter(v=>MAL.test(v.name)&&!/female/i.test(v.name)).sort((a,b)=>rank(a,PM)-rank(b,PM));
+  vF=f[0]||voices.find(v=>!m.includes(v))||voices[0]||null; vM=m[0]||vF; fakeM=!m.length;
+  const n=$("note");
+  if(!synth){n.hidden=false;n.textContent="Trình duyệt này không đọc được tiếng Trung. Hãy mở bằng Chrome, Edge hoặc Safari.";return}
+  if(!voices.length){n.hidden=false;n.innerHTML="Máy chưa có giọng phổ thông Trung Quốc đại lục. Hãy mở bằng <b>Microsoft Edge</b> (giọng Xiaoxiao nữ, Yunxi nam), hoặc trên iPhone vào Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Trung (Trung Quốc đại lục) để tải giọng.";return}
+  if(fakeM){n.hidden=false;n.innerHTML="Máy này chỉ có giọng nữ phổ thông, giọng nam đang được giả lập. Mở bằng <b>Microsoft Edge</b> để có giọng nam chuẩn (Yunxi).";}else n.hidden=true;
+}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}
+function sayOne(text,g){return new Promise(res=>{
+  if(!synth||!vF){setTimeout(res,600);return}
+  const u=new SpeechSynthesisUtterance(text),v=g==="M"?vM:vF;u.voice=v;u.lang=v.lang;u.rate=+$("rate").value;u.pitch=(g==="M"&&fakeM)?.55:1;
+  let fin=false;const end=()=>{if(!fin){fin=true;clearTimeout(to);res()}};
+  const to=setTimeout(end,text.length*450/u.rate+4000);
+  u.onend=u.onerror=end;synth.speak(u);
+})}
+/* đọc từng câu để tránh bị cắt giữa chừng trên Chrome */
+async function say(text,g,tk){
+  if(synth)synth.cancel();
+  const parts=text.match(/[^。！？!?]+[。！？!?”"]*/g)||[text];
+  for(const p of parts){if(tk!==undefined&&tk!==token)return;await sayOne(p,g);await wait(180);}
+}
+let ac=null;
+function beep(){return new Promise(res=>{
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();
+    const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=1000;
+    const t=ac.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.02);g.gain.setValueAtTime(.35,t+.38);g.gain.linearRampToValueAtTime(0,t+.45);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5);
+  }catch(e){}
+  setTimeout(res,550);
+})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pickG=i=>gender==="A"?(i%2?"M":"F"):gender;
+/* Ưu tiên file giọng Google AI (thư mục audio/), thiếu file thì dùng giọng trình duyệt */
+const badFile=new Set();let player=null;
+function playFile(src,tk){return new Promise(res=>{
+  if(!src||badFile.has(src)||$("srcSel").value==="tts"){res(false);return}
+  try{if(player){player.pause()}}catch(e){}
+  const a=new Audio(src);player=a;a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true;
+  a.playbackRate=+$("rate").value;
+  let done=false;const fin=v=>{if(!done){done=true;clearInterval(chk);res(v)}};
+  const chk=setInterval(()=>{if(tk!==undefined&&tk!==token){a.pause();fin(true)}},200);
+  a.onended=()=>fin(true);a.onerror=()=>{badFile.add(src);fin(false)};
+  a.play().catch(()=>{badFile.add(src);fin(false)});
+})}
+async function speak(i,tk){
+  const it=T[cur][i];
+  const ok=await playFile(it.a,tk);
+  if(!ok&&(tk===undefined||tk===token))await say(it.z,pickG(i),tk);
+}
+
+/* Chấm ý chính + ghi âm */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let stream=null,curStop=null,items={},audioNow={};const audioStore={};
+const D="零一二三四五六七八九";
+function cnNum(str){const n=+str;if(str.length>1&&str[0]==="0")return[...str].map(d=>D[d]).join("");if(n<10)return D[n];if(n<20)return"十"+(n%10?D[n%10]:"");
+  const u=["","十","百","千","万"],ds=String(n).split("");let s="",z=false;ds.forEach((d,k)=>{const p=ds.length-1-k;if(d==="0")z=true;else{if(z&&s)s+="零";z=false;s+=D[d]+(u[p]||"")}});return s;}
+const isHan=c=>/[一-鿿]/.test(c);
+const SUB={"她":"他","它":"他","得":"的","地":"的","两":"二","哪":"那","在":"再","俩":"二"};
+const norm=t=>[...String(t).replace(/\d+/g,cnNum)].filter(c=>isHan(c)&&c!=="儿").map(c=>SUB[c]||c).join("");
+function grade(item,alts){
+  let best={hit:[],said:alts[0]||"",pct:0};
+  alts.forEach(a=>{if(!a)return;const s=norm(a);const hit=[];
+    item.k.forEach((k,j)=>{if(k.split("/").some(x=>s.includes(norm(x))))hit.push(j)});
+    const pct=Math.round(100*hit.length/item.k.length);
+    if(pct>best.pct||!best.said)best={hit,said:a,pct}});
+  return best;
+}
+async function initMic(){
+  if(stream)return true;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});return true}catch(e){return false}
+}
+function startCapture(){
+  const out={fin:[],interim:"",err:null};let rec=null,mr=null,chunks=[],live=true;
+  if(stream&&window.MediaRecorder){try{mr=new MediaRecorder(stream);mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};mr.start()}catch(e){mr=null}}
+  let endRes=null;const srDone=new Promise(r=>endRes=r);
+  function startSR(){
+    if(!SR){endRes();return}
+    rec=new SR();rec.lang="zh-CN";rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+    const base=out.fin.length;
+    rec.onresult=e=>{let it="";const fin=[];for(const r of e.results){if(r.isFinal)fin.push(r[0].transcript);else it+=r[0].transcript}out.fin.length=base;out.fin.push(...fin);out.interim=it};
+    rec.onerror=e=>{out.err=e.error};
+    rec.onend=()=>{if(out.interim){out.fin.push(out.interim);out.interim=""}if(live&&out.err!=="not-allowed"){try{startSR()}catch(e){endRes()}}else endRes()};
+    try{rec.start()}catch(e){out.err="start";endRes()}
+  }
+  startSR();
+  return async(abort)=>{
+    live=false;
+    if(rec){try{abort?rec.abort():rec.stop()}catch(e){}}
+    const mrDone=new Promise(res=>{if(!mr||mr.state==="inactive")return res();mr.onstop=res;try{mr.stop()}catch(e){res()}});
+    if(!abort)await Promise.race([Promise.all([srDone,mrDone]),wait(2500)]);
+    if(rec){try{rec.abort()}catch(e){}}
+    const said=out.fin.join("")+out.interim;
+    let blob=null,ext="webm";if(chunks.length){const ty=chunks[0].type||(mr&&mr.mimeType)||"audio/webm";blob=new Blob(chunks,{type:ty});ext=/mp4|aac|m4a/.test(ty)?"m4a":/ogg/.test(ty)?"ogg":"webm"}
+    return{alts:[said].filter(Boolean),err:out.err,blob,ext};
+  };
+}
+function micStatus(){
+  const on=$("useMic").checked;
+  $("micSt").innerHTML=!on?"🎤 Chấm điểm: <b class='off'>đang tắt</b>":!SR?"🎤 Chấm điểm: <b class='off'>trình duyệt không hỗ trợ</b>":"🎤 Chấm điểm: <b class='on'>đang bật</b>";
+}
+if(!SR){$("micNote").hidden=false;$("micNote").innerHTML="Trình duyệt này chưa chấm điểm được (vẫn ghi âm nếu cho phép micro). Để được chấm điểm, hãy mở bằng <b>Chrome</b> (máy tính, Android) hoặc <b>Safari</b> (iPhone/iPad).";}
+micStatus();$("useMic").onchange=micStatus;
+
+
+/* ---------- Nghe lại · ôn tập ---------- */
+const RV={a:null,parts:null,idx:0,run:0,state:"idle",label:"",text:"",src:"",g:"F",box:null};
+const splitS=t=>t.match(/[^。！？!?]+[。！？!?”"]*/g)||[t];
+function rvUI(){
+  const st={idle:"Chưa phát",play:"▶ Đang phát",pause:"⏸ Đang dừng",end:"✓ Đã nghe xong"}[RV.state];
+  if($("rvSt"))$("rvSt").textContent=RV.label?`${st} · ${RV.label}`:"Bấm ▶ ở câu bên dưới để nghe lại";
+  if($("rvPause")){$("rvPause").hidden=RV.state!=="play";$("rvResume").hidden=RV.state!=="pause";$("rvAgain").disabled=!RV.label;$("rvOff").disabled=RV.state==="idle"||RV.state==="end";}
+  document.querySelectorAll(".rvc .h .s,.rvc .m .s").forEach(e=>e.classList.remove("cur"));
+  if(RV.box&&RV.parts&&RV.state!=="idle"&&RV.state!=="end"){const e=RV.box.querySelectorAll(".s")[RV.idx];if(e)e.classList.add("cur")}
+}
+function rvKill(){RV.run++;if(synth)synth.cancel();if(RV.a){try{RV.a.pause()}catch(e){}RV.a=null}}
+async function rvRunTTS(){
+  const my=++RV.run;RV.state="play";rvUI();if(synth)synth.cancel();
+  while(RV.idx<RV.parts.length){await sayOne(RV.parts[RV.idx],RV.g);if(my!==RV.run)return;RV.idx++;rvUI();await wait(150);if(my!==RV.run)return;}
+  RV.state="end";RV.idx=0;rvUI();
+}
+function rvStart(text,src,g,label,box){
+  if(running)return;rvKill();
+  RV.text=text;RV.src=src;RV.g=g;RV.label=label;RV.box=box;RV.parts=splitS(text);RV.idx=0;
+  const useFile=src&&$("srcSel").value!=="tts"&&!badFile.has(src);
+  if(useFile){
+    const a=new Audio(src);RV.a=a;a.preservesPitch=a.mozPreservesPitch=a.webkitPreservesPitch=true;a.playbackRate=+$("rate").value;RV.parts=null;
+    a.onended=()=>{RV.state="end";rvUI()};
+    a.onerror=()=>{badFile.add(src);if(RV.a===a){RV.a=null;RV.parts=splitS(text);RV.idx=0;rvRunTTS()}};
+    a.play().then(()=>{RV.state="play";rvUI()}).catch(()=>a.onerror());
+    RV.state="play";rvUI();
+  } else rvRunTTS();
+}
+function rvPause(){if(RV.state!=="play")return;if(RV.a)RV.a.pause();else{RV.run++;if(synth)synth.cancel();}RV.state="pause";rvUI()}
+function rvResume(){if(RV.state!=="pause")return;if(RV.a){RV.a.play();RV.state="play";rvUI()}else rvRunTTS()}
+function rvAgain(){if(RV.label)rvStart(RV.text,RV.src,RV.g,RV.label,RV.box)}
+function rvOff(){rvKill();RV.state="idle";RV.label="";rvUI()}
+const wrapS=t=>splitS(t).map(x=>`<span class="s">${x}</span>`).join("");
+function renderReview(){
+  rvOff();
+  const h=hist[cur]||[];
+  if(!h.length){$("rvBody").innerHTML=`<p class="hint" style="font-size:.9rem">Làm xong đề này thì phần nghe lại sẽ mở ra: nghe lại từng đoạn, xem chữ, nghe bài kể mẫu, có nút dừng và tiếp tục.</p>`;return}
+  $("rvBody").innerHTML=`<div class="rvbar"><span class="rvst" id="rvSt"></span>
+    <button class="btn ghost" id="rvPause">⏸ Dừng</button><button class="btn" id="rvResume" hidden>▶ Tiếp tục</button>
+    <button class="btn ghost" id="rvAgain">↺ Nghe lại từ đầu</button><button class="btn ghost" id="rvOff">■ Tắt</button></div>`+
+  T[cur].map((s,i)=>`<div class="rvc" id="rvc${i}"><h4>Câu ${i+1}
+      <button class="btn" data-k="z" data-i="${i}">▶ Nghe đoạn văn</button>
+      <button class="btn ghost" data-k="m" data-i="${i}">▶ Nghe bài kể mẫu</button>
+      <label style="font-size:.88rem;font-weight:500"><input type="checkbox" data-show="${i}"> Hiện chữ</label></h4>
+      <div class="txt" id="rvt${i}" hidden>
+        <div class="lb">Đoạn nghe</div><div class="h">${wrapS(s.z)}</div><div class="p">${s.p}</div><div class="v">${s.v}</div>
+        <div class="lb">Bài kể lại mẫu</div><div class="m">${wrapS(s.m)}</div>
+      </div></div>`).join("");
+  $("rvPause").onclick=rvPause;$("rvResume").onclick=rvResume;$("rvAgain").onclick=rvAgain;$("rvOff").onclick=rvOff;
+  $("rvBody").querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,s=T[cur][i],z=b.dataset.k==="z";
+    const box=$("rvt"+i).querySelector(z?".h":".m");
+    rvStart(z?s.z:s.m,z?s.a:s.am,z?pickG(i):(pickG(i)==="F"?"M":"F"),`Câu ${i+1} · ${z?"đoạn nghe":"bài kể mẫu"}`,box);
+  });
+  $("rvBody").querySelectorAll("input[data-show]").forEach(c=>c.onchange=()=>{$("rvt"+c.dataset.show).hidden=!c.checked});
+  rvUI();
+}
+
+function setRing(f){$("arc").style.strokeDashoffset=C*(1-f)}
+function resetStage(){
+  const g=+$("gap").value;
+  $("qno").textContent=`${N()} câu · khoảng ${Math.round(N()*(g+35)/60)} phút`;
+  $("big").textContent=g;$("bigL").textContent="giây / câu";setRing(1);
+  $("phase").className="phase";$("phase").textContent="Bấm “Bắt đầu làm bài” khi em đã sẵn sàng";
+  $("han").textContent="";$("py").hidden=true;
+  $("start").hidden=false;$("start").textContent=(hist[cur]||[]).length?"↻ Làm lại đề này":"▶ Bắt đầu làm bài";$("stop").hidden=true;
+}
+function showText(i,force){
+  const s=T[cur][i],on=force||$("showHan").checked;$("han").textContent=s.z;$("han").classList.toggle("hide",!on);
+  $("py").textContent=s.p;$("py").hidden=!on;
+}
+async function startTest(){
+  rvOff();
+  if(!$("stu").value.trim()){$("stu").focus();$("stu").placeholder="Em nhập họ tên trước nhé";}
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+  let scoring=false;
+  if($("useMic").checked){
+    $("phase").className="phase";$("phase").textContent="Đang xin quyền dùng micro…";
+    const ok=await initMic();scoring=!!SR&&ok;
+    if(!ok){$("micNote").hidden=false;$("micNote").innerHTML="Chưa cho phép dùng micro nên bài làm <b>không được chấm điểm và ghi âm</b>. Bấm biểu tượng ổ khóa hoặc micro trên thanh địa chỉ, chọn <b>Cho phép</b>, rồi làm lại.";}
+  }
+  running=true;const tk=++token;done=new Set();qi=-1;items={};audioNow={};runScored=scoring;$("last").textContent="";
+  $("start").hidden=true;$("stop").hidden=false;
+  t0=Date.now();clearInterval(clk);clk=setInterval(()=>$("clock").textContent=mmss(Math.floor((Date.now()-t0)/1000)),500);
+  renderGrid();
+  for(let i=0;i<N();i++){
+    if(tk!==token)return;
+    qi=i;renderGrid();showText(i);
+    $("qno").textContent=`Câu ${i+1} / ${N()}`;
+    const times=$("twice").checked?2:1;
+    for(let r=0;r<times;r++){
+      $("phase").className="phase listen";$("phase").textContent=times>1?`🎧 Em hãy nghe… (lần ${r+1})`:"🎧 Em hãy nghe…";
+      $("big").textContent="🎧";$("bigL").textContent="";setRing(1);
+      await wait(r?900:700);if(tk!==token)return;
+      await speak(i,tk);if(tk!==token)return;
+    }
+    await beep();if(tk!==token)return;
+    const g=+$("gap").value;
+    $("phase").className="phase speak";$("phase").textContent="🗣 Mời em kể lại!";$("bigL").textContent="giây";
+    const cap=(stream&&$("useMic").checked)?startCapture():null;curStop=cap;
+    if(cap)$("last").innerHTML=`<span class="rec">Đang ghi âm</span>`;
+    const tEnd=Date.now()+g*1000;
+    while(Date.now()<tEnd){
+      if(tk!==token)return;
+      const left=(tEnd-Date.now())/1000;$("big").textContent=Math.ceil(left);setRing(left/g);
+      await wait(100);
+    }
+    setRing(0);
+    if(cap){
+      $("phase").className="phase";$("phase").textContent="⏳ Đang chấm…";$("big").textContent="…";
+      const out=await cap();curStop=null;if(tk!==token)return;
+      if(out.blob)audioNow[i]={url:URL.createObjectURL(out.blob),ext:out.ext};
+      if(runScored){const r=grade(T[cur][i],out.alts);items[i]={pct:r.pct,said:r.said,hit:r.hit};
+        $("last").innerHTML=`Câu ${i+1}: <span class="sc ${r.pct>=80?"g":r.pct>=PASS?"m":"b"}">${r.pct}% ý chính</span> ${r.pct>=80?"Tốt lắm!":r.said?"Xem lại ý còn thiếu sau khi làm xong":"Máy chưa nghe thấy em"}`;}
+      else $("last").textContent=`Câu ${i+1}: đã ghi âm`;
+    }
+    done.add(i);renderGrid();
+  }
+  finish(tk);
+}
+function finish(tk){
+  try{if(player)player.pause()}catch(e){}
+  if(tk!==undefined&&tk!==token)return;
+  token++;running=false;clearInterval(clk);if(synth)synth.cancel();
+  if(curStop){curStop(true);curStop=null}
+  const sec=Math.max(1,Math.round((Date.now()-t0)/1000)),at=Date.now();
+  const rec={at,name:$("stu").value.trim(),n:N(),score:done.size,sec,done:[...done]};
+  if(runScored){const ps=[...Array(N()).keys()].map(i=>items[i]?items[i].pct:0);rec.scored=true;rec.items=items;
+    rec.avg=Math.round(ps.reduce((a,b)=>a+b,0)/N());rec.score=ps.filter(p=>p>=PASS).length;}
+  (hist[cur]=hist[cur]||[]).push(rec);save();
+  if(Object.keys(audioNow).length)audioStore[cur+"_"+at]=audioNow;
+  qi=-1;renderGrid();renderTests();renderHist();resetStage();renderReview();
+  $("phase").className="phase";
+  if(rec.scored){$("phase").innerHTML=`Nói được <b>${rec.avg}%</b> ý chính · Đạt <b>${rec.score}/${rec.n}</b> câu · ${fmt(sec)}`;$("big").textContent=rec.avg+"%";$("bigL").textContent="ý chính";setRing(rec.avg/100);}
+  else{$("phase").innerHTML=`Hoàn thành <b>${done.size}/${rec.n}</b> câu trong ${fmt(sec)}.`;$("big").textContent=done.size;$("bigL").textContent=`/ ${rec.n} câu`;setRing(done.size/rec.n);}
+  $("last").innerHTML=`<button class="link" id="seeNow">Xem chi tiết và bài kể mẫu</button>`;$("seeNow").onclick=()=>detail(hist[cur].length-1);
+}
+function stopTest(){if(running)finish()}
+$("start").onclick=startTest;$("stop").onclick=()=>stopTest();
+async function previewQ(i){
+  rvOff();
+  const tk=++token;qi=i;showText(i,true);
+  $("qno").textContent=`Nghe lại câu ${i+1}`;$("phase").className="phase listen";$("phase").textContent="🎧 Đang đọc…";
+  await speak(i,tk);if(tk===token){$("phase").className="phase";$("phase").textContent="Bấm câu khác để nghe tiếp, hoặc bấm “Bắt đầu làm bài”.";}
+}
+[["gF","F"],["gM","M"],["gA","A"]].forEach(([id,g])=>$(id).onclick=()=>{gender=g;["gF","gM","gA"].forEach(x=>$(x).setAttribute("aria-pressed",x===id))});
+$("rate").oninput=e=>$("rateV").textContent=(+e.target.value).toFixed(2)+"×";
+$("gap").oninput=e=>{$("gapV").textContent=e.target.value+" giây";$("gTxt").textContent=e.target.value;if(!running)resetStage()};
+$("showHan").onchange=()=>{if(qi>=0)showText(qi)};
+select(0);
+</script>
+</body></html>
